@@ -12,10 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -70,150 +67,95 @@ fun SettingsScreen(onBack: () -> Unit, onOpenAbout: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             item {
-                Text(
-                    text = "Appearance",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                )
+                SectionHeader("Appearance")
             }
             item {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.large,
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(14.dp),
-                    ) {
-                        Text("Theme", style = MaterialTheme.typography.titleMedium)
-                        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-                            AppThemeMode.entries.forEachIndexed { index, mode ->
-                                SegmentedButton(
-                                    selected = settings.themeMode == mode,
-                                    onClick = { viewModel.setThemeMode(mode) },
-                                    shape = SegmentedButtonDefaults.itemShape(index, AppThemeMode.entries.size),
-                                ) {
-                                    Text(mode.label())
-                                }
-                            }
-                        }
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                            SettingRow(title = "Dynamic color", subtitle = "Match the system wallpaper palette") {
-                                Switch(checked = settings.dynamicColorEnabled, onCheckedChange = viewModel::setDynamicColorEnabled)
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("Theme", style = MaterialTheme.typography.titleMedium)
+                    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
+                        AppThemeMode.entries.forEachIndexed { index, mode ->
+                            SegmentedButton(
+                                selected = settings.themeMode == mode,
+                                onClick = { viewModel.setThemeMode(mode) },
+                                shape = SegmentedButtonDefaults.itemShape(index, AppThemeMode.entries.size),
+                            ) {
+                                Text(mode.label())
                             }
                         }
                     }
                 }
             }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                item {
+                    SettingRow(title = "Dynamic color", subtitle = "Match the system wallpaper palette") {
+                        Switch(checked = settings.dynamicColorEnabled, onCheckedChange = viewModel::setDynamicColorEnabled)
+                    }
+                }
+            }
+
+            item { DividerItem() }
 
             item {
-                Text(
-                    text = "Do Not Disturb",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                )
+                SectionHeader("Do Not Disturb")
             }
             item {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.large,
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        DndChoiceRow(
-                            title = "Ring through Do Not Disturb",
-                            subtitle = "Recommended: alarms use the dedicated alarm volume and always sound",
-                            selected = settings.dndBehavior == DndBehavior.RING_THROUGH_DND,
-                            onSelect = { viewModel.setDndBehavior(DndBehavior.RING_THROUGH_DND) },
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    DndChoiceRow(
+                        title = "Ring through Do Not Disturb",
+                        subtitle = "Recommended: alarms use the dedicated alarm volume and always sound",
+                        selected = settings.dndBehavior == DndBehavior.RING_THROUGH_DND,
+                        onSelect = { viewModel.setDndBehavior(DndBehavior.RING_THROUGH_DND) },
+                    )
+                    DndChoiceRow(
+                        title = "Respect Do Not Disturb",
+                        subtitle = "Vibrate only while Do Not Disturb is active",
+                        selected = settings.dndBehavior == DndBehavior.RESPECT_DND_VIBRATE_ONLY,
+                        onSelect = { viewModel.setDndBehavior(DndBehavior.RESPECT_DND_VIBRATE_ONLY) },
+                    )
+                }
+            }
+
+            item { DividerItem() }
+
+            item {
+                SectionHeader("New alarm defaults")
+            }
+            item {
+                SoundPickerRow(title = "Default sound", soundUri = settings.defaultSoundUri, onSoundSelected = viewModel::setDefaultSoundUri)
+            }
+            item {
+                SettingRow(title = "Default vibrate") {
+                    Switch(checked = settings.defaultVibrationEnabled, onCheckedChange = viewModel::setDefaultVibrationEnabled)
+                }
+            }
+            item {
+                Column {
+                    Text("Default volume", style = MaterialTheme.typography.titleMedium)
+                    Slider(value = settings.defaultVolume, onValueChange = viewModel::setDefaultVolume)
+                }
+            }
+            item {
+                SettingRow(title = "Default persistent", subtitle = "Applied to newly created alarms") {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (settings.defaultPersistent.enabled) {
+                            TextButton(onClick = { showPersistentDefaultsSheet = true }) { Text("Configure") }
+                        }
+                        Switch(
+                            checked = settings.defaultPersistent.enabled,
+                            onCheckedChange = { viewModel.setDefaultPersistent(settings.defaultPersistent.copy(enabled = it)) },
                         )
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                        DndChoiceRow(
-                            title = "Respect Do Not Disturb",
-                            subtitle = "Vibrate only while Do Not Disturb is active",
-                            selected = settings.dndBehavior == DndBehavior.RESPECT_DND_VIBRATE_ONLY,
-                            onSelect = { viewModel.setDndBehavior(DndBehavior.RESPECT_DND_VIBRATE_ONLY) },
-                        )
                     }
                 }
             }
-
             item {
-                Text(
-                    text = "New alarm defaults",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                )
-            }
-            item {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.large,
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(14.dp),
-                    ) {
-                        SoundPickerRow(title = "Default sound", soundUri = settings.defaultSoundUri, onSoundSelected = viewModel::setDefaultSoundUri)
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                        SettingRow(title = "Default vibrate") {
-                            Switch(checked = settings.defaultVibrationEnabled, onCheckedChange = viewModel::setDefaultVibrationEnabled)
-                        }
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                        Column {
-                            Text("Default volume", style = MaterialTheme.typography.titleMedium)
-                            Slider(value = settings.defaultVolume, onValueChange = viewModel::setDefaultVolume)
-                        }
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                        SettingRow(title = "Default persistent", subtitle = "Applied to newly created alarms") {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                if (settings.defaultPersistent.enabled) {
-                                    TextButton(onClick = { showPersistentDefaultsSheet = true }) { Text("Configure") }
-                                }
-                                Switch(
-                                    checked = settings.defaultPersistent.enabled,
-                                    onCheckedChange = { viewModel.setDefaultPersistent(settings.defaultPersistent.copy(enabled = it)) },
-                                )
-                            }
-                        }
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                        RingTimeoutRow(seconds = settings.ringTimeoutSeconds, onChange = viewModel::setRingTimeoutSeconds)
-                    }
-                }
+                RingTimeoutRow(seconds = settings.ringTimeoutSeconds, onChange = viewModel::setRingTimeoutSeconds)
             }
 
+            item { DividerItem() }
+
             item {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.large,
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 16.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column {
-                            Text("About Stir", style = MaterialTheme.typography.titleMedium)
-                            Text("Version and open source licenses", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        FilledTonalButton(onClick = onOpenAbout, shape = MaterialTheme.shapes.small) {
-                            Text("Open")
-                        }
-                    }
+                SettingRow(title = "About Stir", subtitle = "Version and open source licenses") {
+                    TextButton(onClick = onOpenAbout) { Text("Open") }
                 }
             }
         }
@@ -226,6 +168,21 @@ fun SettingsScreen(onBack: () -> Unit, onOpenAbout: () -> Unit) {
             onChange = viewModel::setDefaultPersistent,
         )
     }
+}
+
+@Composable
+private fun SectionHeader(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelLarge,
+        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.primary,
+    )
+}
+
+@Composable
+private fun DividerItem() {
+    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 }
 
 @Composable

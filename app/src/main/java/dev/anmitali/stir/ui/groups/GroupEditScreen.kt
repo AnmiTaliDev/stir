@@ -79,31 +79,20 @@ fun GroupEditScreen(groupId: Long, onDone: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             item {
-                Card(
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = {
+                        name = it
+                        if (it.isNotBlank()) viewModel.rename(it)
+                    },
+                    label = { Text("Group name") },
+                    supportingText = {
+                        Text("Dismissing one alarm in this group dismisses the rest of today's ringing alarms in it too.")
+                    },
+                    singleLine = true,
+                    shape = MaterialTheme.shapes.medium,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.large,
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                ) {
-                    Column(modifier = Modifier.padding(16.dp)) {
-                        OutlinedTextField(
-                            value = name,
-                            onValueChange = {
-                                name = it
-                                if (it.isNotBlank()) viewModel.rename(it)
-                            },
-                            label = { Text("Group name") },
-                            singleLine = true,
-                            shape = MaterialTheme.shapes.medium,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                        Spacer(modifier = Modifier.height(10.dp))
-                        Text(
-                            "Dismissing one alarm in this group dismisses the rest of today's ringing alarms in it too.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
+                )
             }
 
             item {
@@ -161,7 +150,7 @@ fun GroupEditScreen(groupId: Long, onDone: () -> Unit) {
                                 if (index < uiState.allAlarms.lastIndex) {
                                     HorizontalDivider(
                                         modifier = Modifier.padding(horizontal = 16.dp),
-                                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                                        color = MaterialTheme.colorScheme.outlineVariant,
                                     )
                                 }
                             }

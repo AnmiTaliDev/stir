@@ -106,7 +106,6 @@ fun OnboardingScreen(onFinished: () -> Unit) {
             Button(
                 onClick = onFinished,
                 modifier = Modifier.fillMaxWidth().height(56.dp),
-                shape = MaterialTheme.shapes.large,
             ) {
                 Text("Get started", style = MaterialTheme.typography.titleMedium)
             }
@@ -152,7 +151,6 @@ private fun PermissionStepCard(title: String, subtitle: String, granted: Boolean
             } else {
                 FilledTonalButton(
                     onClick = onGrant,
-                    shape = MaterialTheme.shapes.small,
                     modifier = Modifier.padding(start = 12.dp),
                 ) {
                     Text("Allow")

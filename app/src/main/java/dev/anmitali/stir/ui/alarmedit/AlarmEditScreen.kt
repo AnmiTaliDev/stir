@@ -99,7 +99,6 @@ fun AlarmEditScreen(
                     Button(
                         onClick = { viewModel.save() },
                         enabled = alarm != null,
-                        shape = MaterialTheme.shapes.small,
                     ) {
                         Text("Save")
                     }
@@ -116,7 +115,7 @@ fun AlarmEditScreen(
                 .fillMaxWidth()
                 .padding(padding),
             contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp),
         ) {
             item {
                 StirTimePicker(
@@ -135,77 +134,52 @@ fun AlarmEditScreen(
             }
 
             item {
-                Card(
+                OutlinedTextField(
+                    value = alarm.label,
+                    onValueChange = viewModel::setLabel,
+                    label = { Text("Label") },
+                    singleLine = true,
+                    shape = MaterialTheme.shapes.medium,
                     modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.large,
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(16.dp),
-                    ) {
-                        OutlinedTextField(
-                            value = alarm.label,
-                            onValueChange = viewModel::setLabel,
-                            label = { Text("Label") },
-                            singleLine = true,
-                            shape = MaterialTheme.shapes.medium,
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                        GroupSection(
-                            groups = uiState.groups,
-                            selectedGroupId = alarm.groupId,
-                            onGroupSelected = viewModel::setGroup,
-                        )
-                    }
+                )
+            }
+
+            item {
+                SoundPickerRow(title = "Sound", soundUri = alarm.soundUri, onSoundSelected = viewModel::setSoundUri)
+            }
+
+            item {
+                SettingRow(title = "Vibrate") {
+                    Switch(checked = alarm.vibrationEnabled, onCheckedChange = viewModel::setVibrationEnabled)
                 }
             }
 
             item {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.large,
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(16.dp),
-                    ) {
-                        SoundPickerRow(title = "Sound", soundUri = alarm.soundUri, onSoundSelected = viewModel::setSoundUri)
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                        SettingRow(title = "Vibrate") {
-                            Switch(checked = alarm.vibrationEnabled, onCheckedChange = viewModel::setVibrationEnabled)
-                        }
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                        VolumeRow(alarm.volume, onVolumeChange = viewModel::setVolume)
-                    }
-                }
+                VolumeRow(alarm.volume, onVolumeChange = viewModel::setVolume)
             }
 
             item {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.large,
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(16.dp),
-                    ) {
-                        SnoozeSection(alarm.snooze, onChange = viewModel::setSnooze)
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-                        SettingRow(title = "Persistent", subtitle = "One quiet phase you can't dismiss, then rings until stopped") {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                if (alarm.persistent.enabled) {
-                                    TextButton(onClick = { showPersistentSheet = true }) { Text("Configure") }
-                                }
-                                Switch(
-                                    checked = alarm.persistent.enabled,
-                                    onCheckedChange = { viewModel.setPersistent(alarm.persistent.copy(enabled = it)) },
-                                )
-                            }
+                SnoozeSection(alarm.snooze, onChange = viewModel::setSnooze)
+            }
+
+            item {
+                GroupSection(
+                    groups = uiState.groups,
+                    selectedGroupId = alarm.groupId,
+                    onGroupSelected = viewModel::setGroup,
+                )
+            }
+
+            item {
+                SettingRow(title = "Persistent", subtitle = "One quiet phase you can't dismiss, then rings until stopped") {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (alarm.persistent.enabled) {
+                            TextButton(onClick = { showPersistentSheet = true }) { Text("Configure") }
                         }
+                        Switch(
+                            checked = alarm.persistent.enabled,
+                            onCheckedChange = { viewModel.setPersistent(alarm.persistent.copy(enabled = it)) },
+                        )
                     }
                 }
             }
@@ -227,45 +201,36 @@ private fun RepeatDaysSection(
     onToggleDay: (DayOfWeek, Boolean) -> Unit,
     onSetRepeatDays: (RepeatDays) -> Unit,
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text("Repeat", style = MaterialTheme.typography.titleMedium)
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text("Repeat", style = MaterialTheme.typography.titleMedium)
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                RepeatPresetChip(
-                    label = "Every day",
-                    selected = alarm.repeatDays.isEveryDay,
-                    onClick = { onSetRepeatDays(RepeatDays.ALL) },
-                )
-                RepeatPresetChip(
-                    label = "Weekdays",
-                    selected = alarm.repeatDays.toSet() == WEEKDAYS,
-                    onClick = { onSetRepeatDays(RepeatDays.of(WEEKDAYS)) },
-                )
-                RepeatPresetChip(
-                    label = "Weekends",
-                    selected = alarm.repeatDays.toSet() == WEEKENDS,
-                    onClick = { onSetRepeatDays(RepeatDays.of(WEEKENDS)) },
-                )
-            }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            RepeatPresetChip(
+                label = "Every day",
+                selected = alarm.repeatDays.isEveryDay,
+                onClick = { onSetRepeatDays(RepeatDays.ALL) },
+            )
+            RepeatPresetChip(
+                label = "Weekdays",
+                selected = alarm.repeatDays.toSet() == WEEKDAYS,
+                onClick = { onSetRepeatDays(RepeatDays.of(WEEKDAYS)) },
+            )
+            RepeatPresetChip(
+                label = "Weekends",
+                selected = alarm.repeatDays.toSet() == WEEKENDS,
+                onClick = { onSetRepeatDays(RepeatDays.of(WEEKENDS)) },
+            )
+        }
 
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(DayOfWeek.entries) { day ->
-                    val selected = day in alarm.repeatDays
-                    FilterChip(
-                        selected = selected,
-                        onClick = { onToggleDay(day, !selected) },
-                        shape = CircleShape,
-                        label = { Text(day.getDisplayName(TextStyle.SHORT, Locale.getDefault())) },
-                    )
-                }
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(DayOfWeek.entries) { day ->
+                val selected = day in alarm.repeatDays
+                FilterChip(
+                    selected = selected,
+                    onClick = { onToggleDay(day, !selected) },
+                    shape = MaterialTheme.shapes.small,
+                    label = { Text(day.getDisplayName(TextStyle.SHORT, Locale.getDefault())) },
+                )
             }
         }
     }

@@ -48,14 +48,14 @@ fun StirTimePicker(
 
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 24.dp),
+                .padding(vertical = 16.dp),
             contentAlignment = Alignment.Center,
         ) {
             SelectionBand()
@@ -119,8 +119,8 @@ private fun to24Hour(displayHour: Int, amPmIndex: Int): Int {
 private fun Separator() {
     Text(
         text = ":",
-        style = MaterialTheme.typography.headlineLarge,
-        fontWeight = FontWeight.Bold,
+        style = MaterialTheme.typography.headlineMedium,
+        fontWeight = FontWeight.SemiBold,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier.padding(horizontal = 6.dp),
     )
@@ -134,7 +134,7 @@ private fun SelectionBand() {
             .height(ITEM_HEIGHT)
             .background(
                 MaterialTheme.colorScheme.primaryContainer,
-                RoundedCornerShape(18.dp),
+                RoundedCornerShape(12.dp),
             ),
     )
 }
@@ -177,8 +177,8 @@ private fun Wheel(
             ) {
                 Text(
                     text = label(index),
-                    fontSize = if (isSelected) 30.sp else 20.sp,
-                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                    fontSize = if (isSelected) 28.sp else 20.sp,
+                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
                     color = if (isSelected) {
                         MaterialTheme.colorScheme.onPrimaryContainer
                     } else {

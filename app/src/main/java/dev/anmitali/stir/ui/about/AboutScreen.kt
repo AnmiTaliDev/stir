@@ -78,7 +78,7 @@ fun AboutScreen(onBack: () -> Unit) {
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = MaterialTheme.shapes.extraLarge,
+                    shape = MaterialTheme.shapes.large,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
                 ) {
                     Column(modifier = Modifier.padding(24.dp)) {
@@ -113,7 +113,7 @@ fun AboutScreen(onBack: () -> Unit) {
                             Text("AnmiTaliDev", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
                             Text("anmitalidev@nuros.org", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         Column {
                             Text("License", style = MaterialTheme.typography.titleMedium)
                             Text("GNU General Public License v3.0", style = MaterialTheme.typography.bodyLarge)
@@ -161,7 +161,7 @@ fun AboutScreen(onBack: () -> Unit) {
                             if (index < LIBRARIES.lastIndex) {
                                 HorizontalDivider(
                                     modifier = Modifier.padding(horizontal = 16.dp),
-                                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                                    color = MaterialTheme.colorScheme.outlineVariant,
                                 )
                             }
                         }
@@ -196,7 +196,6 @@ private fun LicenseDialog(library: Attribution, onDismiss: () -> Unit) {
                     context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(library.licenseUrl)))
                     onDismiss()
                 },
-                shape = MaterialTheme.shapes.small,
             ) {
                 Text("Project page")
             }

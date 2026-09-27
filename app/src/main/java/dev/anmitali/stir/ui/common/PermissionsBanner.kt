@@ -87,7 +87,6 @@ private fun BannerCard(text: String, actionLabel: String, onAction: () -> Unit) 
             )
             androidx.compose.material3.Button(
                 onClick = onAction,
-                shape = MaterialTheme.shapes.small,
                 colors = androidx.compose.material3.ButtonDefaults.buttonColors(
                     containerColor = MaterialTheme.colorScheme.error,
                     contentColor = MaterialTheme.colorScheme.onError,
