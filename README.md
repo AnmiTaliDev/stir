@@ -1,21 +1,16 @@
 # Stir
 
-A calm Android alarm clock.
+Offline Android alarm clock with alarm groups and a persistent ring mode.
 
-## Screenshots
+## Dependencies
 
-<table>
-  <tr>
-    <td><img src="docs/screenshots/alarm-list.jpg" width="280" alt="Alarm list"></td>
-    <td><img src="docs/screenshots/alarm-edit.jpg" width="280" alt="New alarm editor with the wheel time picker"></td>
-  </tr>
-  <tr>
-    <td align="center">Alarm list</td>
-    <td align="center">New alarm, wheel time picker and repeat presets</td>
-  </tr>
-</table>
+- JDK 17 or 21
+- Android SDK with platform 36
+- Android 8.0 (API 26) or newer on the target device
 
-## Building
+Gradle is provided by the wrapper. Library versions are listed in `gradle/libs.versions.toml`.
+
+## Build
 
 ```
 ./gradlew assembleDebug
@@ -48,6 +43,19 @@ these repository secrets:
 - `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`
 
 Without those secrets the workflow still runs and publishes an unsigned build.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/alarm-list.jpg" width="280" alt="Alarm list"></td>
+    <td><img src="docs/screenshots/alarm-edit.jpg" width="280" alt="New alarm editor with the wheel time picker"></td>
+  </tr>
+  <tr>
+    <td align="center">Alarm list</td>
+    <td align="center">New alarm, wheel time picker and repeat presets</td>
+  </tr>
+</table>
 
 ## Known tradeoffs
 
