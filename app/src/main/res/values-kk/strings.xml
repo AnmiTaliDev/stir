@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_channel_alarm_name">Оятқыштар</string>
+    <string name="notification_channel_alarm_description">Оятқыш іске қосылғандағы толық экранды хабарландырулар</string>
+    <string name="notification_alarm_title_default">Оятқыш</string>
+    <string name="notification_timer_title">Таймер</string>
+    <string name="notification_action_stop">Тоқтату</string>
+    <string name="notification_action_snooze">Кейінге қалдыру</string>
+    <string name="alarm_ring_stop">Тоқтату</string>
+    <string name="alarm_ring_snooze">%1$d мин кейінге қалдыру</string>
+    <string name="alarm_ring_quiet_phase_hint">Тыныш кезең, тоқтату мүмкін емес, оятқыш көп ұзамай қайта қатты шырылдайды</string>
+
+    <string name="tab_alarms">Оятқыш</string>
+    <string name="tab_world_clock">Сағат</string>
+    <string name="tab_timer">Таймер</string>
+    <string name="tab_stopwatch">Секундомер</string>
+
+    <string name="action_back">Артқа</string>
+    <string name="action_save">Сақтау</string>
+    <string name="action_allow">Рұқсат беру</string>
+    <string name="action_configure">Баптау</string>
+    <string name="action_open">Ашу</string>
+    <string name="action_change">Өзгерту</string>
+    <string name="action_start">Бастау</string>
+    <string name="action_pause">Кідірту</string>
+    <string name="action_resume">Жалғастыру</string>
+    <string name="action_reset">Тастау</string>
+    <string name="action_lap">Айналым</string>
+    <string name="title_settings">Параметрлер</string>
+
+    <string name="alarm_list_title">Оятқыштар</string>
+    <string name="alarm_list_groups">Топтар</string>
+    <string name="alarm_list_add">Оятқыш қосу</string>
+    <string name="alarm_list_empty">Әзірге оятқыш жоқ</string>
+    <string name="alarm_list_empty_hint">Қосу үшін + түймесін басыңыз</string>
+    <string name="alarm_persistent">Табанды</string>
+    <string name="repeat_one_time">Бір рет</string>
+    <string name="repeat_every_day">Күн сайын</string>
+    <string name="repeat_weekdays">Жұмыс күндері</string>
+    <string name="repeat_weekends">Демалыс күндері</string>
+
+    <string name="alarm_edit_title_new">Жаңа оятқыш</string>
+    <string name="alarm_edit_title_edit">Оятқышты өзгерту</string>
+    <string name="alarm_edit_delete">Оятқышты жою</string>
+    <string name="alarm_edit_label">Атауы</string>
+    <string name="alarm_edit_sound">Дыбыс</string>
+    <string name="alarm_edit_vibrate">Діріл</string>
+    <string name="alarm_edit_volume">Дыбыс деңгейі</string>
+    <string name="alarm_edit_persistent_subtitle">Өшіруге болмайтын бір тыныш кезең, содан кейін тоқтатқанша шырылдайды</string>
+    <string name="alarm_edit_repeat">Қайталау</string>
+    <string name="alarm_edit_snooze">Кейінге қалдыру</string>
+    <string name="alarm_edit_snooze_duration">Ұзақтығы (мин)</string>
+    <string name="alarm_edit_snooze_max">Кейінге қалдыру шегі</string>
+    <string name="alarm_edit_unlimited">Шектеусіз</string>
+    <string name="alarm_edit_group">Топ</string>
+    <string name="alarm_edit_group_none">Жоқ</string>
+    <string name="time_am">AM</string>
+    <string name="time_pm">PM</string>
+
+    <string name="persistent_description">Оятқышты тоқтатсаңыз (немесе жауапсыз қалдырсаңыз), өшіруге болмайтын тыныш кезең басталады. Ол аяқталған соң оятқыш қайта қатты шырылдайды және сіз тоқтатқанша тоқтамайды.</string>
+    <string name="persistent_quiet_duration">Тыныш кезеңнің ұзақтығы</string>
+    <string name="persistent_quiet_volume">Тыныш кезеңдегі дыбыс деңгейі</string>
+    <string name="persistent_ramp_duration">Дыбыстың күшею уақыты</string>
+    <string name="value_seconds">%1$d с</string>
+
+    <string name="group_list_add">Топ қосу</string>
+    <string name="group_list_empty">Әзірге топ жоқ</string>
+    <string name="group_list_empty_hint">Топтағы бір оятқышты өшіру қалғандарын сол күнге өшіреді</string>
+    <string name="group_edit_title_new">Жаңа топ</string>
+    <string name="group_edit_title_edit">Топты өзгерту</string>
+    <string name="group_edit_delete">Топты жою</string>
+    <string name="group_edit_name">Топ атауы</string>
+    <string name="group_edit_name_hint">Осы топтағы бір оятқышты өшірсеңіз, оның бүгінгі қалған сигналдары да өшеді.</string>
+    <string name="group_edit_members">Топтағы оятқыштар</string>
+    <string name="group_edit_no_alarms">Әзірге оятқыш жоқ. Алдымен тізімнен оятқыш жасаңыз.</string>
+
+    <string name="settings_appearance">Сыртқы көрініс</string>
+    <string name="settings_theme">Тақырып</string>
+    <string name="settings_theme_light">Ашық</string>
+    <string name="settings_theme_dark">Қараңғы</string>
+    <string name="settings_theme_system">Жүйелік</string>
+    <string name="settings_dynamic_color">Динамикалық түстер</string>
+    <string name="settings_dynamic_color_subtitle">Жүйе тұсқағазының түстеріне сәйкес</string>
+    <string name="settings_dnd">Мазаламау</string>
+    <string name="settings_dnd_ring">«Мазаламау» режимінде де шырылдау</string>
+    <string name="settings_dnd_ring_subtitle">Ұсынылады: оятқыштар бөлек дыбыс деңгейін пайдаланады және әрқашан естіледі</string>
+    <string name="settings_dnd_respect">«Мазаламау» режимін ескеру</string>
+    <string name="settings_dnd_respect_subtitle">«Мазаламау» қосулы кезде тек діріл</string>
+    <string name="settings_defaults">Жаңа оятқыштардың әдепкі мәндері</string>
+    <string name="settings_default_sound">Әдепкі дыбыс</string>
+    <string name="settings_default_vibrate">Әдепкі діріл</string>
+    <string name="settings_default_volume">Әдепкі дыбыс деңгейі</string>
+    <string name="settings_default_persistent">Әдепкі табанды режим</string>
+    <string name="settings_default_persistent_subtitle">Жаңадан жасалған оятқыштарға қолданылады</string>
+    <string name="settings_ring_timeout">Шырылдау уақыты</string>
+    <string name="settings_ring_timeout_value">%1$d мин %2$d с</string>
+    <string name="settings_ring_timeout_hint">Ешкім жауап бермесе, қатты кезең қанша уақыт шырылдайды</string>
+    <string name="settings_about_subtitle">Нұсқа және ашық бастапқы кодты лицензиялар</string>
+    <string name="sound_default">Әдепкі</string>
+    <string name="sound_silent">Дыбыссыз</string>
+    <string name="sound_custom">Таңдалған дыбыс</string>
+
+    <string name="about_title">Stir туралы</string>
+    <string name="about_description">Оятқыштары, әлемдік уақыты, таймері және секундомері бар офлайн сағат.</string>
+    <string name="about_author">Автор</string>
+    <string name="about_license">Лицензия</string>
+    <string name="about_libraries">Ашық бастапқы кодты кітапханалар</string>
+    <string name="about_license_notice">Лицензия: %1$s. Авторлық пен лицензия туралы ескертулер сақталса, кітапхананы оның шарттары бойынша, соның ішінде жабық кодты жобаларда да пайдалануға, өзгертуге және таратуға болады.</string>
+    <string name="about_project_page">Жоба беті</string>
+    <string name="about_license_text">Лицензия мәтіні</string>
+
+    <string name="onboarding_title">Stir баптауы</string>
+    <string name="onboarding_description">Оятқыштар уақытында шырылдап, экранда көрсетілуі үшін төмендегі рұқсаттарды беріңіз.</string>
+    <string name="onboarding_exact_alarms">Дәл оятқыштар</string>
+    <string name="onboarding_exact_alarms_subtitle">Stir қолданбасына Doze режимінде де белгіленген минутта шырылдауға мүмкіндік береді</string>
+    <string name="onboarding_notifications">Хабарландырулар</string>
+    <string name="onboarding_notifications_subtitle">Оятқышты және тоқтату мен кейінге қалдыру түймелерін көрсету үшін қажет</string>
+    <string name="onboarding_granted">Рұқсат берілді</string>
+    <string name="onboarding_get_started">Бастау</string>
+    <string name="onboarding_skip">Әзірге өткізіп жіберу</string>
+    <string name="permission_banner_exact_alarms">Оятқыштар уақытында шырылдауы үшін Stir қолданбасына дәл оятқыштарды жоспарлау рұқсаты қажет.</string>
+    <string name="permission_banner_notifications">Оятқыш іске қосылғанда оны көрсету үшін Stir қолданбасына хабарландыру рұқсаты қажет.</string>
+
+    <string name="world_clock_title">Әлемдік уақыт</string>
+    <string name="world_clock_add_city">Қала қосу</string>
+    <string name="world_clock_empty">Қалалар қосылмаған</string>
+    <string name="world_clock_remove_city">Жою: %1$s</string>
+    <string name="world_clock_search">Іздеу</string>
+    <string name="world_clock_day_and_offset">%1$s, %2$s</string>
+    <string name="world_clock_today">Бүгін</string>
+    <string name="world_clock_tomorrow">Ертең</string>
+    <string name="world_clock_yesterday">Кеше</string>
+    <string name="world_clock_same_time">уақыты бірдей</string>
+    <string name="world_clock_ahead">%1$s алда</string>
+    <string name="world_clock_behind">%1$s артта</string>
+    <string name="duration_hours">%1$d сағ</string>
+    <string name="duration_minutes">%1$d мин</string>
+
+    <string name="timer_unit_hours">сағ</string>
+    <string name="timer_unit_minutes">мин</string>
+    <string name="timer_unit_seconds">с</string>
+    <string name="stopwatch_lap_number">%1$d-айналым</string>
+
+    <plurals name="world_clock_days_later">
+        <item quantity="one">%1$d күннен кейін</item>
+        <item quantity="other">%1$d күннен кейін</item>
+    </plurals>
+    <plurals name="world_clock_days_earlier">
+        <item quantity="one">%1$d күн бұрын</item>
+        <item quantity="other">%1$d күн бұрын</item>
+    </plurals>
+</resources>
