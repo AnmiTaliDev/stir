@@ -24,4 +24,3 @@ fun availableWorldCities(): List<WorldCity> =
     ZoneId.getAvailableZoneIds()
         .filter { it.substringBefore('/') in CITY_ZONE_AREAS }
         .map { WorldCity(it) }
-        .sortedWith(compareBy({ it.name }, { it.zoneId }))

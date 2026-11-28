@@ -27,13 +27,16 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import dev.anmitali.stir.domain.model.WorldCity
+import dev.anmitali.stir.R
 import dev.anmitali.stir.ui.common.formatAlarmTime
 import dev.anmitali.stir.ui.common.stirViewModel
 import java.time.ZoneId
@@ -49,14 +52,16 @@ fun WorldClockScreen(
     val viewModel = stirViewModel { app -> WorldClockViewModel(app.worldClockRepository) }
     val cities by viewModel.cities.collectAsState()
     val now by rememberCurrentMinute()
+    val locale = LocalConfiguration.current.locales[0]
+    val names = remember(cities, locale) { localizedCityNames(cities, locale) }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("World clock", style = MaterialTheme.typography.titleLarge) },
+                title = { Text(stringResource(R.string.world_clock_title), style = MaterialTheme.typography.titleLarge) },
                 actions = {
                     IconButton(onClick = onOpenSettings) {
-                        Icon(Icons.Filled.Settings, contentDescription = "Settings")
+                        Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.title_settings))
                     }
                 },
             )
@@ -69,7 +74,7 @@ fun WorldClockScreen(
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
             ) {
-                Icon(Icons.Filled.Add, contentDescription = "Add city")
+                Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.world_clock_add_city))
             }
         },
     ) { padding ->
@@ -84,7 +89,7 @@ fun WorldClockScreen(
             if (cities.isEmpty()) {
                 item {
                     Text(
-                        "No cities added",
+                        stringResource(R.string.world_clock_empty),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -93,7 +98,12 @@ fun WorldClockScreen(
                 }
             }
             items(cities, key = { it.zoneId }) { city ->
-                WorldClockItem(city = city, now = now, onRemove = { viewModel.remove(city) })
+                WorldClockItem(
+                    cityName = names.getValue(city),
+                    zoneId = city.zoneId,
+                    now = now,
+                    onRemove = { viewModel.remove(city) },
+                )
             }
         }
     }
@@ -120,9 +130,9 @@ private fun LocalTimeHeader(now: ZonedDateTime) {
 }
 
 @Composable
-private fun WorldClockItem(city: WorldCity, now: ZonedDateTime, onRemove: () -> Unit) {
+private fun WorldClockItem(cityName: String, zoneId: String, now: ZonedDateTime, onRemove: () -> Unit) {
     val context = LocalContext.current
-    val remote = now.withZoneSameInstant(ZoneId.of(city.zoneId))
+    val remote = now.withZoneSameInstant(ZoneId.of(zoneId))
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
@@ -133,9 +143,9 @@ private fun WorldClockItem(city: WorldCity, now: ZonedDateTime, onRemove: () -> 
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(city.name, style = MaterialTheme.typography.titleMedium)
+                Text(cityName, style = MaterialTheme.typography.titleMedium)
                 Text(
-                    text = formatDayAndOffset(now, remote),
+                    text = formatDayAndOffset(context, now, remote),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -146,7 +156,7 @@ private fun WorldClockItem(city: WorldCity, now: ZonedDateTime, onRemove: () -> 
                 fontWeight = FontWeight.SemiBold,
             )
             IconButton(onClick = onRemove) {
-                Icon(Icons.Filled.Close, contentDescription = "Remove ${city.name}")
+                Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.world_clock_remove_city, cityName))
             }
         }
     }

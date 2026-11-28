@@ -14,7 +14,7 @@ import kotlinx.coroutines.launch
 
 data class CityPickerUiState(
     val query: String = "",
-    val results: List<WorldCity> = emptyList(),
+    val candidates: List<WorldCity> = emptyList(),
     val saved: Boolean = false,
 )
 
@@ -29,7 +29,7 @@ class CityPickerViewModel(private val repository: WorldClockRepository) : ViewMo
         repository.observeAll(),
         savedSignal,
     ) { text, added, saved ->
-        CityPickerUiState(query = text, results = search(text, added.toSet()), saved = saved)
+        CityPickerUiState(query = text, candidates = allCities - added.toSet(), saved = saved)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), CityPickerUiState())
 
     fun setQuery(text: String) {
@@ -40,14 +40,6 @@ class CityPickerViewModel(private val repository: WorldClockRepository) : ViewMo
         viewModelScope.launch {
             repository.add(city)
             savedSignal.value = true
-        }
-    }
-
-    private fun search(text: String, added: Set<WorldCity>): List<WorldCity> {
-        val needle = text.trim()
-        return allCities.filter { city ->
-            city !in added &&
-                (city.name.contains(needle, ignoreCase = true) || city.zoneId.contains(needle, ignoreCase = true))
         }
     }
 }

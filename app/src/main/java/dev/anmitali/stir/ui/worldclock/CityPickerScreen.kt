@@ -23,15 +23,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.anmitali.stir.R
+import dev.anmitali.stir.domain.model.WorldCity
 import dev.anmitali.stir.ui.common.stirViewModel
+import java.text.Collator
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CityPickerScreen(onDone: () -> Unit) {
     val viewModel = stirViewModel { app -> CityPickerViewModel(app.worldClockRepository) }
     val uiState by viewModel.uiState.collectAsState()
+
+    val locale = LocalConfiguration.current.locales[0]
+    val names = remember(uiState.candidates, locale) { localizedCityNames(uiState.candidates, locale) }
+    val results = remember(names, uiState.query, locale) { searchCities(names, uiState.query, locale) }
 
     LaunchedEffect(uiState.saved) {
         if (uiState.saved) onDone()
@@ -40,10 +51,10 @@ fun CityPickerScreen(onDone: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Add city", style = MaterialTheme.typography.titleLarge) },
+                title = { Text(stringResource(R.string.world_clock_add_city), style = MaterialTheme.typography.titleLarge) },
                 navigationIcon = {
                     IconButton(onClick = onDone) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
                     }
                 },
             )
@@ -53,14 +64,14 @@ fun CityPickerScreen(onDone: () -> Unit) {
             OutlinedTextField(
                 value = uiState.query,
                 onValueChange = viewModel::setQuery,
-                label = { Text("Search") },
+                label = { Text(stringResource(R.string.world_clock_search)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
             )
             LazyColumn(modifier = Modifier.fillMaxSize()) {
-                items(uiState.results, key = { it.zoneId }) { city ->
+                items(results, key = { it.zoneId }) { city ->
                     ListItem(
-                        headlineContent = { Text(city.name) },
+                        headlineContent = { Text(names.getValue(city)) },
                         supportingContent = { Text(city.area) },
                         modifier = Modifier.clickable { viewModel.add(city) },
                     )
@@ -68,4 +79,16 @@ fun CityPickerScreen(onDone: () -> Unit) {
             }
         }
     }
+}
+
+private fun searchCities(names: Map<WorldCity, String>, query: String, locale: Locale): List<WorldCity> {
+    val needle = query.trim()
+    val collator = Collator.getInstance(locale)
+    return names.keys
+        .filter { city ->
+            names.getValue(city).contains(needle, ignoreCase = true) ||
+                city.name.contains(needle, ignoreCase = true) ||
+                city.zoneId.contains(needle, ignoreCase = true)
+        }
+        .sortedWith { first, second -> collator.compare(names.getValue(first), names.getValue(second)) }
 }
