@@ -16,6 +16,7 @@ class BootCompletedReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 app.schedulingCoordinator.rescheduleAllEnabled()
+                app.timerCoordinator.restore()
             } finally {
                 pendingResult.finish()
             }
