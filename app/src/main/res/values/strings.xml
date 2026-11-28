@@ -6,6 +6,7 @@
     <string name="notification_channel_alarm_description">Full screen alerts when an alarm fires</string>
 
     <string name="notification_alarm_title_default">Alarm</string>
+    <string name="notification_timer_title">Timer</string>
     <string name="notification_action_stop">Stop</string>
     <string name="notification_action_snooze">Snooze</string>
 

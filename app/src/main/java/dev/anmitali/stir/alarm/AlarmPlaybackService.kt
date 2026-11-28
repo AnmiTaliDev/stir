@@ -5,6 +5,7 @@ import android.content.Intent
 import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
+import dev.anmitali.stir.R
 import dev.anmitali.stir.StirApplication
 import dev.anmitali.stir.data.settings.DndBehavior
 import dev.anmitali.stir.domain.model.Alarm
@@ -68,6 +69,10 @@ class AlarmPlaybackService : LifecycleService() {
             AlarmNotifications.buildRingingNotification(this, null, alarmId)
         )
         ringJob = lifecycleScope.launch {
+            if (alarmId == TIMER_RING_ID) {
+                runTimerRing()
+                return@launch
+            }
             val alarm = app.alarmRepository.getById(alarmId)
             if (alarm == null) {
                 advanceToNextOrStop()
@@ -124,6 +129,33 @@ class AlarmPlaybackService : LifecycleService() {
         finishSession(alarm)
     }
 
+    private suspend fun runTimerRing() {
+        val settings = app.settingsRepository.settings.first()
+        showState(
+            RingUiState(
+                alarmId = TIMER_RING_ID,
+                label = getString(R.string.notification_timer_title),
+                phase = RingPhase.LOUD,
+                canStop = true,
+                snoozeEnabled = false,
+                snoozeDurationMinutes = 0,
+            ),
+        )
+        playback.startLoud(
+            soundUri = settings.defaultSoundUri,
+            targetVolume = settings.defaultVolume,
+            vibrationEnabled = settings.defaultVibrationEnabled,
+            rampFrom = null,
+            rampDurationSeconds = 0,
+            muteAudio = shouldMuteForDnd(settings.dndBehavior),
+            scope = lifecycleScope,
+        )
+        awaitPhaseOutcome(settings.ringTimeoutSeconds)
+        playback.stop()
+        RingSessionState.update(null)
+        advanceToNextOrStop()
+    }
+
     private suspend fun awaitPhaseOutcome(timeoutSeconds: Int?): PhaseOutcome {
         val deferred = CompletableDeferred<PhaseOutcome>()
         phaseSignal = deferred
@@ -164,11 +196,15 @@ class AlarmPlaybackService : LifecycleService() {
             snoozeEnabled = snoozeAvailable,
             snoozeDurationMinutes = alarm.snooze.durationMinutes,
         )
+        showState(state)
+    }
+
+    private fun showState(state: RingUiState) {
         RingSessionState.update(state)
         runCatching {
             NotificationManagerCompat.from(this).notify(
                 AlarmNotifications.NOTIFICATION_ID,
-                AlarmNotifications.buildRingingNotification(this, state, alarm.id),
+                AlarmNotifications.buildRingingNotification(this, state, state.alarmId),
             )
         }
     }

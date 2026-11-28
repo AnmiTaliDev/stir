@@ -4,6 +4,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
+const val TIMER_RING_ID = 0L
+
 enum class RingPhase { LOUD, QUIET }
 
 data class RingUiState(

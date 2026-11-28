@@ -43,12 +43,15 @@ object AlarmNotifications {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
-        val title =
-            state?.label?.takeIf { it.isNotBlank() } ?: context.getString(R.string.notification_alarm_title_default)
+        val isTimer = alarmId == TIMER_RING_ID
+        val defaultTitle = context.getString(
+            if (isTimer) R.string.notification_timer_title else R.string.notification_alarm_title_default,
+        )
+        val title = state?.label?.takeIf { it.isNotBlank() } ?: defaultTitle
         val text = if (state?.phase == RingPhase.QUIET) {
             context.getString(R.string.alarm_ring_quiet_phase_hint)
         } else {
-            context.getString(R.string.notification_alarm_title_default)
+            defaultTitle
         }
 
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
@@ -73,7 +76,7 @@ object AlarmNotifications {
             )
             builder.addAction(0, context.getString(R.string.notification_action_stop), stopIntent)
 
-            if (state == null || state.snoozeEnabled) {
+            if (!isTimer && (state == null || state.snoozeEnabled)) {
                 val snoozeIntent = PendingIntent.getBroadcast(
                     context,
                     alarmId.toInt() + 1,
