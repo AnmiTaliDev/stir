@@ -90,7 +90,7 @@ fun AboutScreen(onBack: () -> Unit) {
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Offline clock with alarms and world clock.",
+                            text = "Offline clock with alarms, world clock, timer, and stopwatch.",
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
