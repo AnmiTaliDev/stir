@@ -116,7 +116,7 @@ private fun to24Hour(displayHour: Int, amPmIndex: Int): Int {
 }
 
 @Composable
-private fun Separator() {
+internal fun Separator() {
     Text(
         text = ":",
         style = MaterialTheme.typography.headlineMedium,
@@ -127,7 +127,7 @@ private fun Separator() {
 }
 
 @Composable
-private fun SelectionBand() {
+internal fun SelectionBand() {
     Box(
         modifier = Modifier
             .fillMaxWidth(0.88f)
@@ -140,7 +140,7 @@ private fun SelectionBand() {
 }
 
 @Composable
-private fun Wheel(
+internal fun Wheel(
     itemCount: Int,
     selected: Int,
     label: (Int) -> String,
