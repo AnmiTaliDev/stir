@@ -10,7 +10,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.core.content.IntentCompat
+import dev.anmitali.stir.R
 import dev.anmitali.stir.alarm.SILENT_SOUND_URI
 
 @Composable
@@ -47,17 +49,17 @@ fun SoundPickerRow(title: String, soundUri: String?, onSoundSelected: (String?) 
             }
             launcher.launch(intent)
         }) {
-            androidx.compose.material3.Text("Change")
+            androidx.compose.material3.Text(stringResource(R.string.action_change))
         }
     }
 }
 
 @Composable
 private fun soundLabel(context: Context, soundUri: String?): String = when (soundUri) {
-    null -> "Default"
-    SILENT_SOUND_URI -> "Silent"
+    null -> stringResource(R.string.sound_default)
+    SILENT_SOUND_URI -> stringResource(R.string.sound_silent)
     else -> remember(soundUri) {
         runCatching { RingtoneManager.getRingtone(context, Uri.parse(soundUri))?.getTitle(context) }
-            .getOrNull() ?: "Custom sound"
-    }
+            .getOrNull()
+    } ?: stringResource(R.string.sound_custom)
 }

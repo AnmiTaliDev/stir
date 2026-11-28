@@ -49,8 +49,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import dev.anmitali.stir.R
 import dev.anmitali.stir.domain.model.Alarm
 import dev.anmitali.stir.domain.model.AlarmGroup
 import dev.anmitali.stir.domain.model.RepeatDays
@@ -83,16 +85,16 @@ fun AlarmEditScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (uiState.isNew) "New alarm" else "Edit alarm", style = MaterialTheme.typography.titleLarge) },
+                title = { Text(stringResource(if (uiState.isNew) R.string.alarm_edit_title_new else R.string.alarm_edit_title_edit), style = MaterialTheme.typography.titleLarge) },
                 navigationIcon = {
                     IconButton(onClick = onDone) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
                     }
                 },
                 actions = {
                     if (!uiState.isNew) {
                         FilledTonalIconButton(onClick = { viewModel.delete() }) {
-                            Icon(Icons.Filled.Delete, contentDescription = "Delete alarm")
+                            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.alarm_edit_delete))
                         }
                         Spacer(modifier = Modifier.width(4.dp))
                     }
@@ -100,7 +102,7 @@ fun AlarmEditScreen(
                         onClick = { viewModel.save() },
                         enabled = alarm != null,
                     ) {
-                        Text("Save")
+                        Text(stringResource(R.string.action_save))
                     }
                 },
             )
@@ -137,7 +139,7 @@ fun AlarmEditScreen(
                 OutlinedTextField(
                     value = alarm.label,
                     onValueChange = viewModel::setLabel,
-                    label = { Text("Label") },
+                    label = { Text(stringResource(R.string.alarm_edit_label)) },
                     singleLine = true,
                     shape = MaterialTheme.shapes.medium,
                     modifier = Modifier.fillMaxWidth(),
@@ -145,11 +147,11 @@ fun AlarmEditScreen(
             }
 
             item {
-                SoundPickerRow(title = "Sound", soundUri = alarm.soundUri, onSoundSelected = viewModel::setSoundUri)
+                SoundPickerRow(title = stringResource(R.string.alarm_edit_sound), soundUri = alarm.soundUri, onSoundSelected = viewModel::setSoundUri)
             }
 
             item {
-                SettingRow(title = "Vibrate") {
+                SettingRow(title = stringResource(R.string.alarm_edit_vibrate)) {
                     Switch(checked = alarm.vibrationEnabled, onCheckedChange = viewModel::setVibrationEnabled)
                 }
             }
@@ -171,10 +173,13 @@ fun AlarmEditScreen(
             }
 
             item {
-                SettingRow(title = "Persistent", subtitle = "One quiet phase you can't dismiss, then rings until stopped") {
+                SettingRow(
+                    title = stringResource(R.string.alarm_persistent),
+                    subtitle = stringResource(R.string.alarm_edit_persistent_subtitle),
+                ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (alarm.persistent.enabled) {
-                            TextButton(onClick = { showPersistentSheet = true }) { Text("Configure") }
+                            TextButton(onClick = { showPersistentSheet = true }) { Text(stringResource(R.string.action_configure)) }
                         }
                         Switch(
                             checked = alarm.persistent.enabled,
@@ -202,21 +207,21 @@ private fun RepeatDaysSection(
     onSetRepeatDays: (RepeatDays) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Repeat", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.alarm_edit_repeat), style = MaterialTheme.typography.titleMedium)
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             RepeatPresetChip(
-                label = "Every day",
+                label = stringResource(R.string.repeat_every_day),
                 selected = alarm.repeatDays.isEveryDay,
                 onClick = { onSetRepeatDays(RepeatDays.ALL) },
             )
             RepeatPresetChip(
-                label = "Weekdays",
+                label = stringResource(R.string.repeat_weekdays),
                 selected = alarm.repeatDays.toSet() == WEEKDAYS,
                 onClick = { onSetRepeatDays(RepeatDays.of(WEEKDAYS)) },
             )
             RepeatPresetChip(
-                label = "Weekends",
+                label = stringResource(R.string.repeat_weekends),
                 selected = alarm.repeatDays.toSet() == WEEKENDS,
                 onClick = { onSetRepeatDays(RepeatDays.of(WEEKENDS)) },
             )
@@ -244,7 +249,7 @@ private fun RepeatPresetChip(label: String, selected: Boolean, onClick: () -> Un
 @Composable
 private fun VolumeRow(volume: Float, onVolumeChange: (Float) -> Unit) {
     Column {
-        Text("Volume", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.alarm_edit_volume), style = MaterialTheme.typography.titleMedium)
         Slider(value = volume, onValueChange = onVolumeChange)
     }
 }
@@ -252,18 +257,18 @@ private fun VolumeRow(volume: Float, onVolumeChange: (Float) -> Unit) {
 @Composable
 private fun SnoozeSection(snooze: SnoozeConfig, onChange: (SnoozeConfig) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        SettingRow(title = "Snooze") {
+        SettingRow(title = stringResource(R.string.alarm_edit_snooze)) {
             Switch(checked = snooze.enabled, onCheckedChange = { onChange(snooze.copy(enabled = it)) })
         }
         if (snooze.enabled) {
             StepperRow(
-                label = "Duration (min)",
+                label = stringResource(R.string.alarm_edit_snooze_duration),
                 value = snooze.durationMinutes,
                 range = 1..30,
                 onChange = { onChange(snooze.copy(durationMinutes = it)) },
             )
             StepperRow(
-                label = "Max snoozes",
+                label = stringResource(R.string.alarm_edit_snooze_max),
                 value = snooze.maxCount ?: 0,
                 range = 0..10,
                 unlimitedAtZero = true,
@@ -292,7 +297,7 @@ private fun StepperRow(label: String, value: Int, range: IntRange, unlimitedAtZe
                 Text("-", fontWeight = FontWeight.Bold)
             }
             Text(
-                if (unlimitedAtZero && value == 0) "Unlimited" else value.toString(),
+                if (unlimitedAtZero && value == 0) stringResource(R.string.alarm_edit_unlimited) else value.toString(),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(horizontal = 8.dp),
@@ -315,10 +320,10 @@ private fun GroupSection(
     onGroupSelected: (Long?) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val selectedName = groups.firstOrNull { it.id == selectedGroupId }?.name ?: "None"
+    val selectedName = groups.firstOrNull { it.id == selectedGroupId }?.name ?: stringResource(R.string.alarm_edit_group_none)
 
     Column {
-        Text("Group", style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.alarm_edit_group), style = MaterialTheme.typography.titleMedium)
         Spacer(modifier = Modifier.height(6.dp))
         ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
             OutlinedTextField(
@@ -337,7 +342,7 @@ private fun GroupSection(
                 modifier = Modifier.exposedDropdownSize(),
             ) {
                 DropdownMenuItem(
-                    text = { Text("None") },
+                    text = { Text(stringResource(R.string.alarm_edit_group_none)) },
                     onClick = { onGroupSelected(null); expanded = false },
                 )
                 groups.forEach { group ->

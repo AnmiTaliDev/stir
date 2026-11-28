@@ -33,11 +33,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import dev.anmitali.stir.R
 import dev.anmitali.stir.alarm.ExactAlarmPermission
 
 @Composable
@@ -70,14 +72,14 @@ fun OnboardingScreen(onFinished: () -> Unit) {
         ) {
             Spacer(Modifier.height(24.dp))
             Text(
-                "Set up Stir",
+                stringResource(R.string.onboarding_title),
                 style = MaterialTheme.typography.displaySmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Spacer(Modifier.height(10.dp))
             Text(
-                "Grant the permissions below so alarms ring on time and show on screen.",
+                stringResource(R.string.onboarding_description),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -85,8 +87,8 @@ fun OnboardingScreen(onFinished: () -> Unit) {
             Spacer(Modifier.height(36.dp))
 
             PermissionStepCard(
-                title = "Exact alarms",
-                subtitle = "Lets Stir ring at the exact minute you set, even in Doze",
+                title = stringResource(R.string.onboarding_exact_alarms),
+                subtitle = stringResource(R.string.onboarding_exact_alarms_subtitle),
                 granted = exactAlarmGranted,
                 onGrant = { context.startActivity(ExactAlarmPermission.settingsIntent(context)) },
             )
@@ -94,8 +96,8 @@ fun OnboardingScreen(onFinished: () -> Unit) {
             if (needsNotificationPermission) {
                 Spacer(Modifier.height(14.dp))
                 PermissionStepCard(
-                    title = "Notifications",
-                    subtitle = "Needed to show the alarm and its Stop/Snooze actions",
+                    title = stringResource(R.string.onboarding_notifications),
+                    subtitle = stringResource(R.string.onboarding_notifications_subtitle),
                     granted = notificationsGranted,
                     onGrant = { notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) },
                 )
@@ -107,12 +109,12 @@ fun OnboardingScreen(onFinished: () -> Unit) {
                 onClick = onFinished,
                 modifier = Modifier.fillMaxWidth().height(56.dp),
             ) {
-                Text("Get started", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.onboarding_get_started), style = MaterialTheme.typography.titleMedium)
             }
             if (!exactAlarmGranted || (needsNotificationPermission && !notificationsGranted)) {
                 Spacer(Modifier.height(4.dp))
                 TextButton(onClick = onFinished, modifier = Modifier.fillMaxWidth()) {
-                    Text("Skip for now")
+                    Text(stringResource(R.string.onboarding_skip))
                 }
             }
         }
@@ -143,7 +145,7 @@ private fun PermissionStepCard(title: String, subtitle: String, granted: Boolean
                 ) {
                     Icon(
                         Icons.Filled.Check,
-                        contentDescription = "Granted",
+                        contentDescription = stringResource(R.string.onboarding_granted),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.padding(6.dp),
                     )
@@ -153,7 +155,7 @@ private fun PermissionStepCard(title: String, subtitle: String, granted: Boolean
                     onClick = onGrant,
                     modifier = Modifier.padding(start = 12.dp),
                 ) {
-                    Text("Allow")
+                    Text(stringResource(R.string.action_allow))
                 }
             }
         }

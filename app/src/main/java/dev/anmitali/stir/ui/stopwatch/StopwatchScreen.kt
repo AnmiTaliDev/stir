@@ -24,8 +24,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import dev.anmitali.stir.R
 import dev.anmitali.stir.domain.model.StopwatchState
 import dev.anmitali.stir.ui.common.formatStopwatchTime
 import dev.anmitali.stir.ui.common.rememberClockReading
@@ -47,10 +49,10 @@ fun StopwatchScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Stopwatch", style = MaterialTheme.typography.titleLarge) },
+                title = { Text(stringResource(R.string.tab_stopwatch), style = MaterialTheme.typography.titleLarge) },
                 actions = {
                     IconButton(onClick = onOpenSettings) {
-                        Icon(Icons.Filled.Settings, contentDescription = "Settings")
+                        Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.title_settings))
                     }
                 },
             )
@@ -77,13 +79,13 @@ fun StopwatchScreen(
 private fun StopwatchControls(state: StopwatchState, viewModel: StopwatchViewModel) {
     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         if (state.isRunning) {
-            FilledTonalButton(onClick = viewModel::lap) { Text("Lap") }
-            Button(onClick = viewModel::pause) { Text("Pause") }
+            FilledTonalButton(onClick = viewModel::lap) { Text(stringResource(R.string.action_lap)) }
+            Button(onClick = viewModel::pause) { Text(stringResource(R.string.action_pause)) }
         } else {
             if (state.accumulatedMillis > 0) {
-                FilledTonalButton(onClick = viewModel::reset) { Text("Reset") }
+                FilledTonalButton(onClick = viewModel::reset) { Text(stringResource(R.string.action_reset)) }
             }
-            Button(onClick = viewModel::start) { Text(if (state.accumulatedMillis > 0) "Resume" else "Start") }
+            Button(onClick = viewModel::start) { Text(stringResource(if (state.accumulatedMillis > 0) R.string.action_resume else R.string.action_start)) }
         }
     }
 }
@@ -98,7 +100,7 @@ private fun LapList(laps: List<Long>, modifier: Modifier = Modifier) {
                 modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text("Lap ${index + 1}", style = MaterialTheme.typography.bodyLarge)
+                Text(stringResource(R.string.stopwatch_lap_number, index + 1), style = MaterialTheme.typography.bodyLarge)
                 Text(
                     "+${formatStopwatchTime(split)}",
                     style = MaterialTheme.typography.bodyLarge,

@@ -22,10 +22,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import dev.anmitali.stir.R
 import dev.anmitali.stir.alarm.ExactAlarmPermission
 
 @Composable
@@ -57,14 +59,14 @@ fun PermissionsBanner() {
 
     if (!exactAlarmGranted) {
         BannerCard(
-            text = "Stir needs permission to schedule exact alarms so they ring on time.",
-            actionLabel = "Allow",
+            text = stringResource(R.string.permission_banner_exact_alarms),
+            actionLabel = stringResource(R.string.action_allow),
             onAction = { context.startActivity(ExactAlarmPermission.settingsIntent(context)) },
         )
     } else if (!notificationsGranted) {
         BannerCard(
-            text = "Stir needs notification permission to show the alarm when it fires.",
-            actionLabel = "Allow",
+            text = stringResource(R.string.permission_banner_notifications),
+            actionLabel = stringResource(R.string.action_allow),
             onAction = { notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) },
         )
     }

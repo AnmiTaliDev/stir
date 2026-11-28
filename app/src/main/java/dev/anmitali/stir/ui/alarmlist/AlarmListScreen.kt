@@ -34,8 +34,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import dev.anmitali.stir.R
 import dev.anmitali.stir.domain.model.Alarm
 import dev.anmitali.stir.ui.common.PermissionsBanner
 import dev.anmitali.stir.ui.common.formatAlarmTime
@@ -59,13 +61,13 @@ fun AlarmListScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Alarms", style = MaterialTheme.typography.titleLarge) },
+                title = { Text(stringResource(R.string.alarm_list_title), style = MaterialTheme.typography.titleLarge) },
                 actions = {
                     IconButton(onClick = onOpenGroups) {
-                        Icon(Icons.Filled.Groups, contentDescription = "Groups")
+                        Icon(Icons.Filled.Groups, contentDescription = stringResource(R.string.alarm_list_groups))
                     }
                     IconButton(onClick = onOpenSettings) {
-                        Icon(Icons.Filled.Settings, contentDescription = "Settings")
+                        Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.title_settings))
                     }
                 },
             )
@@ -78,7 +80,7 @@ fun AlarmListScreen(
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
             ) {
-                Icon(Icons.Filled.Add, contentDescription = "Add alarm")
+                Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.alarm_list_add))
             }
         },
     ) { padding ->
@@ -115,10 +117,10 @@ private fun EmptyAlarmList(padding: PaddingValues) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Text("No alarms yet", style = MaterialTheme.typography.titleLarge)
+        Text(stringResource(R.string.alarm_list_empty), style = MaterialTheme.typography.titleLarge)
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            "Tap + to set one",
+            stringResource(R.string.alarm_list_empty_hint),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -133,6 +135,7 @@ private fun AlarmListItem(
     onClick: () -> Unit,
 ) {
     val context = LocalContext.current
+    val persistentLabel = stringResource(R.string.alarm_persistent)
     Card(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
@@ -164,8 +167,8 @@ private fun AlarmListItem(
                 )
                 val subtitle = buildList {
                     if (alarm.label.isNotBlank()) add(alarm.label)
-                    add(formatRepeatDays(alarm.repeatDays))
-                    if (alarm.persistent.enabled) add("Persistent")
+                    add(formatRepeatDays(context, alarm.repeatDays))
+                    if (alarm.persistent.enabled) add(persistentLabel)
                     groupName?.let { add(it) }
                 }.joinToString(" · ")
                 Text(

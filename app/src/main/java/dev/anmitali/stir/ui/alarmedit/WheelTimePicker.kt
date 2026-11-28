@@ -27,10 +27,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.text.format.DateFormat
+import dev.anmitali.stir.R
 import kotlin.math.abs
 
 private val ITEM_HEIGHT = 44.dp
@@ -79,6 +81,7 @@ fun StirTimePicker(
             } else {
                 val displayHour = if (hour % 12 == 0) 12 else hour % 12
                 val amPmIndex = if (hour < 12) 0 else 1
+                val amPmLabels = listOf(stringResource(R.string.time_am), stringResource(R.string.time_pm))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Wheel(
                         itemCount = 12,
@@ -98,7 +101,7 @@ fun StirTimePicker(
                     Wheel(
                         itemCount = 2,
                         selected = amPmIndex,
-                        label = { if (it == 0) "AM" else "PM" },
+                        label = { amPmLabels[it] },
                         onSelectedChange = { newAmPm ->
                             onTimeChange(to24Hour(displayHour, newAmPm), minute)
                         },

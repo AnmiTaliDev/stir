@@ -36,15 +36,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import dev.anmitali.stir.R
 import dev.anmitali.stir.ui.common.formatAlarmTime
 import dev.anmitali.stir.ui.common.stirViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GroupEditScreen(groupId: Long, onDone: () -> Unit) {
-    val viewModel = stirViewModel { app -> GroupEditViewModel(groupId, app.alarmGroupRepository, app.alarmRepository) }
+    val viewModel = stirViewModel { app -> GroupEditViewModel(
+        groupId,
+        app.alarmGroupRepository,
+        app.alarmRepository,
+        app.getString(R.string.group_edit_title_new),
+    ) }
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
 
@@ -57,16 +64,16 @@ fun GroupEditScreen(groupId: Long, onDone: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (uiState.group == null) "New group" else "Edit group", style = MaterialTheme.typography.titleLarge) },
+                title = { Text(stringResource(if (uiState.group == null) R.string.group_edit_title_new else R.string.group_edit_title_edit), style = MaterialTheme.typography.titleLarge) },
                 navigationIcon = {
                     IconButton(onClick = onDone) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
                     }
                 },
                 actions = {
                     if (uiState.group != null) {
                         FilledTonalIconButton(onClick = { viewModel.delete() }) {
-                            Icon(Icons.Filled.Delete, contentDescription = "Delete group")
+                            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.group_edit_delete))
                         }
                     }
                 },
@@ -85,9 +92,9 @@ fun GroupEditScreen(groupId: Long, onDone: () -> Unit) {
                         name = it
                         if (it.isNotBlank()) viewModel.rename(it)
                     },
-                    label = { Text("Group name") },
+                    label = { Text(stringResource(R.string.group_edit_name)) },
                     supportingText = {
-                        Text("Dismissing one alarm in this group dismisses the rest of today's ringing alarms in it too.")
+                        Text(stringResource(R.string.group_edit_name_hint))
                     },
                     singleLine = true,
                     shape = MaterialTheme.shapes.medium,
@@ -97,7 +104,7 @@ fun GroupEditScreen(groupId: Long, onDone: () -> Unit) {
 
             item {
                 Text(
-                    "Alarms in this group",
+                    stringResource(R.string.group_edit_members),
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(horizontal = 4.dp),
                 )
@@ -106,7 +113,7 @@ fun GroupEditScreen(groupId: Long, onDone: () -> Unit) {
             if (uiState.allAlarms.isEmpty()) {
                 item {
                     Text(
-                        "No alarms yet. Create one from the alarm list first.",
+                        stringResource(R.string.group_edit_no_alarms),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 4.dp),

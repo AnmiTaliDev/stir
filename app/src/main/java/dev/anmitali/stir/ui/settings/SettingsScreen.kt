@@ -35,8 +35,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import dev.anmitali.stir.R
 import dev.anmitali.stir.data.settings.DndBehavior
 import dev.anmitali.stir.ui.alarmedit.PersistentConfigSheet
 import dev.anmitali.stir.ui.common.SettingRow
@@ -54,9 +56,9 @@ fun SettingsScreen(onBack: () -> Unit, onOpenAbout: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Settings", style = MaterialTheme.typography.titleLarge) },
+                title = { Text(stringResource(R.string.title_settings), style = MaterialTheme.typography.titleLarge) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back)) }
                 },
             )
         },
@@ -67,11 +69,11 @@ fun SettingsScreen(onBack: () -> Unit, onOpenAbout: () -> Unit) {
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             item {
-                SectionHeader("Appearance")
+                SectionHeader(stringResource(R.string.settings_appearance))
             }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Theme", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.settings_theme), style = MaterialTheme.typography.titleMedium)
                     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                         AppThemeMode.entries.forEachIndexed { index, mode ->
                             SegmentedButton(
@@ -87,7 +89,10 @@ fun SettingsScreen(onBack: () -> Unit, onOpenAbout: () -> Unit) {
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 item {
-                    SettingRow(title = "Dynamic color", subtitle = "Match the system wallpaper palette") {
+                    SettingRow(
+                        title = stringResource(R.string.settings_dynamic_color),
+                        subtitle = stringResource(R.string.settings_dynamic_color_subtitle),
+                    ) {
                         Switch(checked = settings.dynamicColorEnabled, onCheckedChange = viewModel::setDynamicColorEnabled)
                     }
                 }
@@ -96,19 +101,19 @@ fun SettingsScreen(onBack: () -> Unit, onOpenAbout: () -> Unit) {
             item { DividerItem() }
 
             item {
-                SectionHeader("Do Not Disturb")
+                SectionHeader(stringResource(R.string.settings_dnd))
             }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     DndChoiceRow(
-                        title = "Ring through Do Not Disturb",
-                        subtitle = "Recommended: alarms use the dedicated alarm volume and always sound",
+                        title = stringResource(R.string.settings_dnd_ring),
+                        subtitle = stringResource(R.string.settings_dnd_ring_subtitle),
                         selected = settings.dndBehavior == DndBehavior.RING_THROUGH_DND,
                         onSelect = { viewModel.setDndBehavior(DndBehavior.RING_THROUGH_DND) },
                     )
                     DndChoiceRow(
-                        title = "Respect Do Not Disturb",
-                        subtitle = "Vibrate only while Do Not Disturb is active",
+                        title = stringResource(R.string.settings_dnd_respect),
+                        subtitle = stringResource(R.string.settings_dnd_respect_subtitle),
                         selected = settings.dndBehavior == DndBehavior.RESPECT_DND_VIBRATE_ONLY,
                         onSelect = { viewModel.setDndBehavior(DndBehavior.RESPECT_DND_VIBRATE_ONLY) },
                     )
@@ -118,27 +123,30 @@ fun SettingsScreen(onBack: () -> Unit, onOpenAbout: () -> Unit) {
             item { DividerItem() }
 
             item {
-                SectionHeader("New alarm defaults")
+                SectionHeader(stringResource(R.string.settings_defaults))
             }
             item {
-                SoundPickerRow(title = "Default sound", soundUri = settings.defaultSoundUri, onSoundSelected = viewModel::setDefaultSoundUri)
+                SoundPickerRow(title = stringResource(R.string.settings_default_sound), soundUri = settings.defaultSoundUri, onSoundSelected = viewModel::setDefaultSoundUri)
             }
             item {
-                SettingRow(title = "Default vibrate") {
+                SettingRow(title = stringResource(R.string.settings_default_vibrate)) {
                     Switch(checked = settings.defaultVibrationEnabled, onCheckedChange = viewModel::setDefaultVibrationEnabled)
                 }
             }
             item {
                 Column {
-                    Text("Default volume", style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.settings_default_volume), style = MaterialTheme.typography.titleMedium)
                     Slider(value = settings.defaultVolume, onValueChange = viewModel::setDefaultVolume)
                 }
             }
             item {
-                SettingRow(title = "Default persistent", subtitle = "Applied to newly created alarms") {
+                SettingRow(
+                    title = stringResource(R.string.settings_default_persistent),
+                    subtitle = stringResource(R.string.settings_default_persistent_subtitle),
+                ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (settings.defaultPersistent.enabled) {
-                            TextButton(onClick = { showPersistentDefaultsSheet = true }) { Text("Configure") }
+                            TextButton(onClick = { showPersistentDefaultsSheet = true }) { Text(stringResource(R.string.action_configure)) }
                         }
                         Switch(
                             checked = settings.defaultPersistent.enabled,
@@ -154,8 +162,11 @@ fun SettingsScreen(onBack: () -> Unit, onOpenAbout: () -> Unit) {
             item { DividerItem() }
 
             item {
-                SettingRow(title = "About Stir", subtitle = "Version and open source licenses") {
-                    TextButton(onClick = onOpenAbout) { Text("Open") }
+                SettingRow(
+                    title = stringResource(R.string.about_title),
+                    subtitle = stringResource(R.string.settings_about_subtitle),
+                ) {
+                    TextButton(onClick = onOpenAbout) { Text(stringResource(R.string.action_open)) }
                 }
             }
         }
@@ -203,12 +214,12 @@ private fun DndChoiceRow(title: String, subtitle: String, selected: Boolean, onS
 private fun RingTimeoutRow(seconds: Int, onChange: (Int) -> Unit) {
     Column {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("Ring timeout", style = MaterialTheme.typography.titleMedium)
-            Text("${seconds / 60}m ${seconds % 60}s", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.settings_ring_timeout), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_ring_timeout_value, seconds / 60, seconds % 60), color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.SemiBold)
         }
         Spacer(modifier = Modifier.height(2.dp))
         Text(
-            "How long a loud phase rings before timing out unattended",
+            stringResource(R.string.settings_ring_timeout_hint),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -220,8 +231,9 @@ private fun RingTimeoutRow(seconds: Int, onChange: (Int) -> Unit) {
     }
 }
 
+@Composable
 private fun AppThemeMode.label(): String = when (this) {
-    AppThemeMode.LIGHT -> "Light"
-    AppThemeMode.DARK -> "Dark"
-    AppThemeMode.SYSTEM -> "System"
+    AppThemeMode.LIGHT -> stringResource(R.string.settings_theme_light)
+    AppThemeMode.DARK -> stringResource(R.string.settings_theme_dark)
+    AppThemeMode.SYSTEM -> stringResource(R.string.settings_theme_system)
 }

@@ -30,8 +30,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import dev.anmitali.stir.R
 import dev.anmitali.stir.domain.model.TimerState
 import dev.anmitali.stir.ui.common.PermissionsBanner
 import dev.anmitali.stir.ui.common.formatCountdownTime
@@ -52,10 +54,10 @@ fun TimerScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Timer", style = MaterialTheme.typography.titleLarge) },
+                title = { Text(stringResource(R.string.tab_timer), style = MaterialTheme.typography.titleLarge) },
                 actions = {
                     IconButton(onClick = onOpenSettings) {
-                        Icon(Icons.Filled.Settings, contentDescription = "Settings")
+                        Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.title_settings))
                     }
                 },
             )
@@ -97,7 +99,7 @@ private fun TimerSetup(durationMillis: Long, onStart: (Long) -> Unit) {
         modifier = Modifier.padding(16.dp),
     )
     Button(onClick = { onStart(selectedMillis) }, enabled = selectedMillis > 0) {
-        Text("Start")
+        Text(stringResource(R.string.action_start))
     }
 }
 
@@ -119,11 +121,11 @@ private fun TimerCountdown(state: TimerState, viewModel: TimerViewModel) {
     )
     Spacer(modifier = Modifier.height(48.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        FilledTonalButton(onClick = viewModel::reset) { Text("Reset") }
+        FilledTonalButton(onClick = viewModel::reset) { Text(stringResource(R.string.action_reset)) }
         if (state.isRunning) {
-            Button(onClick = viewModel::pause) { Text("Pause") }
+            Button(onClick = viewModel::pause) { Text(stringResource(R.string.action_pause)) }
         } else {
-            Button(onClick = viewModel::resume) { Text("Resume") }
+            Button(onClick = viewModel::resume) { Text(stringResource(R.string.action_resume)) }
         }
     }
 }

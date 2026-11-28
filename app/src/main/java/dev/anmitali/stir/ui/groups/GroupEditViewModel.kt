@@ -24,6 +24,7 @@ class GroupEditViewModel(
     initialGroupId: Long,
     private val groupRepository: AlarmGroupRepository,
     private val alarmRepository: AlarmRepository,
+    private val defaultGroupName: String,
 ) : ViewModel() {
 
     private val isNew = initialGroupId == NEW_GROUP_ID
@@ -72,7 +73,7 @@ class GroupEditViewModel(
 
     private suspend fun ensureGroupExists(): Long {
         groupFlow.value?.let { return it.id }
-        val created = AlarmGroup(name = "New group")
+        val created = AlarmGroup(name = defaultGroupName)
         val id = groupRepository.save(created)
         groupFlow.value = created.copy(id = id)
         return id

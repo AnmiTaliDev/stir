@@ -37,8 +37,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import dev.anmitali.stir.R
 
 private data class Attribution(val name: String, val license: String, val licenseUrl: String)
 
@@ -63,9 +65,9 @@ fun AboutScreen(onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("About Stir", style = MaterialTheme.typography.titleLarge) },
+                title = { Text(stringResource(R.string.about_title), style = MaterialTheme.typography.titleLarge) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back)) }
                 },
             )
         },
@@ -90,7 +92,7 @@ fun AboutScreen(onBack: () -> Unit) {
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Offline clock with alarms, world clock, timer, and stopwatch.",
+                            text = stringResource(R.string.about_description),
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )
@@ -109,13 +111,13 @@ fun AboutScreen(onBack: () -> Unit) {
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         Column {
-                            Text("Author", style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.about_author), style = MaterialTheme.typography.titleMedium)
                             Text("AnmiTaliDev", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
                             Text("anmitalidev@nuros.org", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         Column {
-                            Text("License", style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.about_license), style = MaterialTheme.typography.titleMedium)
                             Text("GNU General Public License v3.0", style = MaterialTheme.typography.bodyLarge)
                         }
                     }
@@ -124,7 +126,7 @@ fun AboutScreen(onBack: () -> Unit) {
 
             item {
                 Text(
-                    text = "Open source libraries",
+                    text = stringResource(R.string.about_libraries),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary,
@@ -184,11 +186,7 @@ private fun LicenseDialog(library: Attribution, onDismiss: () -> Unit) {
         shape = MaterialTheme.shapes.extraLarge,
         title = { Text(library.name) },
         text = {
-            Text(
-                "Licensed under the ${library.license}. You may use, modify, and redistribute this " +
-                    "library under its terms, including in closed-source projects, as long as attribution " +
-                    "and license notices are preserved.",
-            )
+            Text(stringResource(R.string.about_license_notice, library.license))
         },
         confirmButton = {
             Button(
@@ -197,7 +195,7 @@ private fun LicenseDialog(library: Attribution, onDismiss: () -> Unit) {
                     onDismiss()
                 },
             ) {
-                Text("Project page")
+                Text(stringResource(R.string.about_project_page))
             }
         },
         dismissButton = {
@@ -205,7 +203,7 @@ private fun LicenseDialog(library: Attribution, onDismiss: () -> Unit) {
                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(APACHE_LICENSE_URL)))
                 onDismiss()
             }) {
-                Text("License text")
+                Text(stringResource(R.string.about_license_text))
             }
         },
     )

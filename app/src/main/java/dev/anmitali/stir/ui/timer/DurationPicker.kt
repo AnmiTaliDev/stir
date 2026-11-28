@@ -14,8 +14,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import dev.anmitali.stir.R
 import dev.anmitali.stir.ui.alarmedit.SelectionBand
 import dev.anmitali.stir.ui.alarmedit.Separator
 import dev.anmitali.stir.ui.alarmedit.Wheel
@@ -40,9 +42,9 @@ fun DurationPicker(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-                UnitLabel("h")
-                UnitLabel("min")
-                UnitLabel("s")
+                UnitLabel(stringResource(R.string.timer_unit_hours))
+                UnitLabel(stringResource(R.string.timer_unit_minutes))
+                UnitLabel(stringResource(R.string.timer_unit_seconds))
             }
             Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 SelectionBand()

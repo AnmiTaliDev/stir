@@ -17,8 +17,10 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import dev.anmitali.stir.R
 import dev.anmitali.stir.domain.model.PersistentConfig
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,11 +43,9 @@ fun PersistentConfigSheet(
                 .padding(horizontal = 24.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            Text("Persistent", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.alarm_persistent), style = MaterialTheme.typography.titleLarge)
             Text(
-                "Stopping the alarm (or letting it ring unanswered) starts a quiet phase that " +
-                        "cannot be dismissed. Once it passes on its own, the alarm rings loud again and " +
-                        "keeps ringing until you stop it.",
+                stringResource(R.string.persistent_description),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -53,15 +53,15 @@ fun PersistentConfigSheet(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
 
             LabeledSlider(
-                label = "Quiet phase duration",
-                valueText = "${config.quietDurationSeconds}s",
+                label = stringResource(R.string.persistent_quiet_duration),
+                valueText = stringResource(R.string.value_seconds, config.quietDurationSeconds),
                 value = config.quietDurationSeconds.toFloat(),
                 range = 15f..300f,
                 onChange = { onChange(config.copy(quietDurationSeconds = it.toInt())) },
             )
 
             LabeledSlider(
-                label = "Quiet volume",
+                label = stringResource(R.string.persistent_quiet_volume),
                 valueText = "${(config.quietVolume * 100).toInt()}%",
                 value = config.quietVolume,
                 range = 0f..1f,
@@ -69,8 +69,8 @@ fun PersistentConfigSheet(
             )
 
             LabeledSlider(
-                label = "Ramp back to loud over",
-                valueText = "${config.rampDurationSeconds}s",
+                label = stringResource(R.string.persistent_ramp_duration),
+                valueText = stringResource(R.string.value_seconds, config.rampDurationSeconds),
                 value = config.rampDurationSeconds.toFloat(),
                 range = 0f..60f,
                 onChange = { onChange(config.copy(rampDurationSeconds = it.toInt())) },
