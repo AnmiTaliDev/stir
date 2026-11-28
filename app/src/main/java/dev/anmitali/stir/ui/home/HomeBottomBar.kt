@@ -2,7 +2,9 @@ package dev.anmitali.stir.ui.home
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Alarm
+import androidx.compose.material.icons.filled.HourglassEmpty
 import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -13,6 +15,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 enum class HomeTab(val title: String, val icon: ImageVector) {
     ALARMS("Alarms", Icons.Filled.Alarm),
     WORLD_CLOCK("World clock", Icons.Filled.Public),
+    TIMER("Timer", Icons.Filled.HourglassEmpty),
+    STOPWATCH("Stopwatch", Icons.Filled.Timer),
 }
 
 @Composable

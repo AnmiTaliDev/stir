@@ -22,7 +22,9 @@ import dev.anmitali.stir.ui.home.HomeBottomBar
 import dev.anmitali.stir.ui.home.HomeTab
 import dev.anmitali.stir.ui.onboarding.OnboardingScreen
 import dev.anmitali.stir.ui.settings.SettingsScreen
+import dev.anmitali.stir.ui.stopwatch.StopwatchScreen
 import dev.anmitali.stir.ui.theme.StirTheme
+import dev.anmitali.stir.ui.timer.TimerScreen
 import dev.anmitali.stir.ui.worldclock.CityPickerScreen
 import dev.anmitali.stir.ui.worldclock.WorldClockScreen
 import kotlinx.coroutines.launch
@@ -33,6 +35,8 @@ private object Routes {
     const val ALARM_EDIT = "alarm_edit/{alarmId}"
     const val WORLD_CLOCK = "world_clock"
     const val CITY_PICKER = "city_picker"
+    const val TIMER = "timer"
+    const val STOPWATCH = "stopwatch"
     const val GROUPS = "groups"
     const val GROUP_EDIT = "group_edit/{groupId}"
     const val SETTINGS = "settings"
@@ -89,6 +93,22 @@ fun StirApp() {
                     },
                 )
             }
+            composable(Routes.TIMER) {
+                TimerScreen(
+                    onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                    bottomBar = {
+                        HomeBottomBar(selected = HomeTab.TIMER, onSelect = { navController.navigateToTab(it) })
+                    },
+                )
+            }
+            composable(Routes.STOPWATCH) {
+                StopwatchScreen(
+                    onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                    bottomBar = {
+                        HomeBottomBar(selected = HomeTab.STOPWATCH, onSelect = { navController.navigateToTab(it) })
+                    },
+                )
+            }
             composable(Routes.CITY_PICKER) {
                 CityPickerScreen(onDone = { navController.popBackStack() })
             }
@@ -130,6 +150,8 @@ private fun NavHostController.navigateToTab(tab: HomeTab) {
     val route = when (tab) {
         HomeTab.ALARMS -> Routes.ALARM_LIST
         HomeTab.WORLD_CLOCK -> Routes.WORLD_CLOCK
+        HomeTab.TIMER -> Routes.TIMER
+        HomeTab.STOPWATCH -> Routes.STOPWATCH
     }
     navigate(route) {
         popUpTo(Routes.ALARM_LIST) { saveState = true }
