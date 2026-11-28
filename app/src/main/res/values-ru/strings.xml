@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_channel_alarm_name">Будильники</string>
+    <string name="notification_channel_alarm_description">Полноэкранные оповещения при срабатывании будильника</string>
+    <string name="notification_alarm_title_default">Будильник</string>
+    <string name="notification_timer_title">Таймер</string>
+    <string name="notification_action_stop">Стоп</string>
+    <string name="notification_action_snooze">Отложить</string>
+    <string name="alarm_ring_stop">Стоп</string>
+    <string name="alarm_ring_snooze">Отложить на %1$d мин</string>
+    <string name="alarm_ring_quiet_phase_hint">Тихая фаза, остановить нельзя, будильник скоро снова зазвучит громко</string>
+
+    <string name="tab_alarms">Будильник</string>
+    <string name="tab_world_clock">Часы</string>
+    <string name="tab_timer">Таймер</string>
+    <string name="tab_stopwatch">Секундомер</string>
+
+    <string name="action_back">Назад</string>
+    <string name="action_save">Сохранить</string>
+    <string name="action_allow">Разрешить</string>
+    <string name="action_configure">Настроить</string>
+    <string name="action_open">Открыть</string>
+    <string name="action_change">Изменить</string>
+    <string name="action_start">Старт</string>
+    <string name="action_pause">Пауза</string>
+    <string name="action_resume">Продолжить</string>
+    <string name="action_reset">Сброс</string>
+    <string name="action_lap">Круг</string>
+    <string name="title_settings">Настройки</string>
+
+    <string name="alarm_list_title">Будильники</string>
+    <string name="alarm_list_groups">Группы</string>
+    <string name="alarm_list_add">Добавить будильник</string>
+    <string name="alarm_list_empty">Будильников пока нет</string>
+    <string name="alarm_list_empty_hint">Нажмите +, чтобы добавить</string>
+    <string name="alarm_persistent">Настойчивый</string>
+    <string name="repeat_one_time">Один раз</string>
+    <string name="repeat_every_day">Каждый день</string>
+    <string name="repeat_weekdays">Будни</string>
+    <string name="repeat_weekends">Выходные</string>
+
+    <string name="alarm_edit_title_new">Новый будильник</string>
+    <string name="alarm_edit_title_edit">Изменить будильник</string>
+    <string name="alarm_edit_delete">Удалить будильник</string>
+    <string name="alarm_edit_label">Название</string>
+    <string name="alarm_edit_sound">Звук</string>
+    <string name="alarm_edit_vibrate">Вибрация</string>
+    <string name="alarm_edit_volume">Громкость</string>
+    <string name="alarm_edit_persistent_subtitle">Одна тихая фаза без отключения, затем звонит до остановки</string>
+    <string name="alarm_edit_repeat">Повтор</string>
+    <string name="alarm_edit_snooze">Откладывание</string>
+    <string name="alarm_edit_snooze_duration">Длительность (мин)</string>
+    <string name="alarm_edit_snooze_max">Максимум откладываний</string>
+    <string name="alarm_edit_unlimited">Без ограничений</string>
+    <string name="alarm_edit_group">Группа</string>
+    <string name="alarm_edit_group_none">Нет</string>
+    <string name="time_am">AM</string>
+    <string name="time_pm">PM</string>
+
+    <string name="persistent_description">Если остановить будильник (или не отвечать на него), начнётся тихая фаза, которую нельзя отключить. Когда она закончится, будильник снова зазвучит громко и будет звонить, пока вы его не остановите.</string>
+    <string name="persistent_quiet_duration">Длительность тихой фазы</string>
+    <string name="persistent_quiet_volume">Громкость в тихой фазе</string>
+    <string name="persistent_ramp_duration">Нарастание громкости за</string>
+    <string name="value_seconds">%1$d с</string>
+
+    <string name="group_list_add">Добавить группу</string>
+    <string name="group_list_empty">Групп пока нет</string>
+    <string name="group_list_empty_hint">Отключение одного будильника в группе отключает остальные на этот день</string>
+    <string name="group_edit_title_new">Новая группа</string>
+    <string name="group_edit_title_edit">Изменить группу</string>
+    <string name="group_edit_delete">Удалить группу</string>
+    <string name="group_edit_name">Название группы</string>
+    <string name="group_edit_name_hint">Отключение одного будильника в этой группе отключает и остальные её сигналы на сегодня.</string>
+    <string name="group_edit_members">Будильники в группе</string>
+    <string name="group_edit_no_alarms">Будильников пока нет. Сначала создайте будильник в списке.</string>
+
+    <string name="settings_appearance">Внешний вид</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_theme_system">Системная</string>
+    <string name="settings_dynamic_color">Динамические цвета</string>
+    <string name="settings_dynamic_color_subtitle">Цвета по обоям системы</string>
+    <string name="settings_dnd">Не беспокоить</string>
+    <string name="settings_dnd_ring">Звонить в режиме «Не беспокоить»</string>
+    <string name="settings_dnd_ring_subtitle">Рекомендуется: будильники используют отдельную громкость и всегда звучат</string>
+    <string name="settings_dnd_respect">Учитывать «Не беспокоить»</string>
+    <string name="settings_dnd_respect_subtitle">Только вибрация, пока включён режим «Не беспокоить»</string>
+    <string name="settings_defaults">Параметры новых будильников</string>
+    <string name="settings_default_sound">Звук по умолчанию</string>
+    <string name="settings_default_vibrate">Вибрация по умолчанию</string>
+    <string name="settings_default_volume">Громкость по умолчанию</string>
+    <string name="settings_default_persistent">Настойчивый по умолчанию</string>
+    <string name="settings_default_persistent_subtitle">Применяется к новым будильникам</string>
+    <string name="settings_ring_timeout">Длительность звонка</string>
+    <string name="settings_ring_timeout_value">%1$d мин %2$d с</string>
+    <string name="settings_ring_timeout_hint">Сколько звучит громкая фаза, если никто не реагирует</string>
+    <string name="settings_about_subtitle">Версия и лицензии открытого ПО</string>
+    <string name="sound_default">По умолчанию</string>
+    <string name="sound_silent">Без звука</string>
+    <string name="sound_custom">Свой звук</string>
+
+    <string name="about_title">О приложении Stir</string>
+    <string name="about_description">Офлайн-часы с будильниками, мировым временем, таймером и секундомером.</string>
+    <string name="about_author">Автор</string>
+    <string name="about_license">Лицензия</string>
+    <string name="about_libraries">Библиотеки с открытым кодом</string>
+    <string name="about_license_notice">Лицензия: %1$s. Библиотеку можно использовать, изменять и распространять на её условиях, в том числе в проектах с закрытым кодом, если сохранены указание авторства и уведомления о лицензии.</string>
+    <string name="about_project_page">Страница проекта</string>
+    <string name="about_license_text">Текст лицензии</string>
+
+    <string name="onboarding_title">Настройка Stir</string>
+    <string name="onboarding_description">Выдайте разрешения ниже, чтобы будильники звонили вовремя и показывались на экране.</string>
+    <string name="onboarding_exact_alarms">Точные будильники</string>
+    <string name="onboarding_exact_alarms_subtitle">Позволяет Stir звонить точно в заданную минуту даже в режиме Doze</string>
+    <string name="onboarding_notifications">Уведомления</string>
+    <string name="onboarding_notifications_subtitle">Нужны, чтобы показать будильник и кнопки остановки и откладывания</string>
+    <string name="onboarding_granted">Разрешено</string>
+    <string name="onboarding_get_started">Начать</string>
+    <string name="onboarding_skip">Пропустить</string>
+    <string name="permission_banner_exact_alarms">Stir нужно разрешение на точные будильники, чтобы они звонили вовремя.</string>
+    <string name="permission_banner_notifications">Stir нужно разрешение на уведомления, чтобы показать будильник при срабатывании.</string>
+
+    <string name="world_clock_title">Мировое время</string>
+    <string name="world_clock_add_city">Добавить город</string>
+    <string name="world_clock_empty">Города не добавлены</string>
+    <string name="world_clock_remove_city">Удалить: %1$s</string>
+    <string name="world_clock_search">Поиск</string>
+    <string name="world_clock_day_and_offset">%1$s, %2$s</string>
+    <string name="world_clock_today">Сегодня</string>
+    <string name="world_clock_tomorrow">Завтра</string>
+    <string name="world_clock_yesterday">Вчера</string>
+    <string name="world_clock_same_time">то же время</string>
+    <string name="world_clock_ahead">впереди на %1$s</string>
+    <string name="world_clock_behind">позади на %1$s</string>
+    <string name="duration_hours">%1$d ч</string>
+    <string name="duration_minutes">%1$d мин</string>
+
+    <string name="timer_unit_hours">ч</string>
+    <string name="timer_unit_minutes">мин</string>
+    <string name="timer_unit_seconds">с</string>
+    <string name="stopwatch_lap_number">Круг %1$d</string>
+
+    <plurals name="world_clock_days_later">
+        <item quantity="one">через %1$d день</item>
+        <item quantity="few">через %1$d дня</item>
+        <item quantity="many">через %1$d дней</item>
+        <item quantity="other">через %1$d дня</item>
+    </plurals>
+    <plurals name="world_clock_days_earlier">
+        <item quantity="one">%1$d день назад</item>
+        <item quantity="few">%1$d дня назад</item>
+        <item quantity="many">%1$d дней назад</item>
+        <item quantity="other">%1$d дня назад</item>
+    </plurals>
+</resources>
