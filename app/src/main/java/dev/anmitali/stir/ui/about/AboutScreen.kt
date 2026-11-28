@@ -90,7 +90,7 @@ fun AboutScreen(onBack: () -> Unit) {
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "A calm, offline alarm clock.",
+                            text = "Offline alarm clock.",
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                         )

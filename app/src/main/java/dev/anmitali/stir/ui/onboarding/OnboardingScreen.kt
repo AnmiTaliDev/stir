@@ -70,14 +70,14 @@ fun OnboardingScreen(onFinished: () -> Unit) {
         ) {
             Spacer(Modifier.height(24.dp))
             Text(
-                "Welcome to Stir",
+                "Set up Stir",
                 style = MaterialTheme.typography.displaySmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
             Spacer(Modifier.height(10.dp))
             Text(
-                "A calm alarm clock that works fully offline. Two quick permissions make sure your alarms actually wake you up.",
+                "Grant the permissions below so alarms ring on time and show on screen.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
