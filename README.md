@@ -1,6 +1,6 @@
 # Stir
 
-Offline Android clock with alarms, alarm groups, and world clock.
+Offline Android clock with alarms, world clock, timer, and stopwatch.
 
 ## Dependencies
 
@@ -60,6 +60,9 @@ Without those secrets the workflow still runs and publishes an unsigned build.
 ## Known tradeoffs
 
 - World clock search covers only cities that appear in system time zone IDs.
+- The timer rings with the default sound, volume, and vibration from the new alarm settings. It has
+  no countdown notification while running.
+- A timer that ends while an alarm is ringing waits in the same queue until the alarm session ends.
 - Only one alarm rings at a time; if a second alarm (typically a group sibling) fires while one
   is already ringing, it queues behind the current session instead of ringing concurrently.
 - Aggressive OEM battery managers (MIUI, EMUI, etc.) are known to kill background work regardless
