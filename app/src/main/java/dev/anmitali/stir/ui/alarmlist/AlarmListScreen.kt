@@ -49,6 +49,7 @@ fun AlarmListScreen(
     onEditAlarm: (Long) -> Unit,
     onOpenGroups: () -> Unit,
     onOpenSettings: () -> Unit,
+    bottomBar: @Composable () -> Unit,
 ) {
     val viewModel = stirViewModel { app ->
         AlarmListViewModel(app.alarmRepository, app.alarmGroupRepository, app.schedulingCoordinator)
@@ -58,7 +59,7 @@ fun AlarmListScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Stir", style = MaterialTheme.typography.titleLarge) },
+                title = { Text("Alarms", style = MaterialTheme.typography.titleLarge) },
                 actions = {
                     IconButton(onClick = onOpenGroups) {
                         Icon(Icons.Filled.Groups, contentDescription = "Groups")
@@ -69,6 +70,7 @@ fun AlarmListScreen(
                 },
             )
         },
+        bottomBar = bottomBar,
         floatingActionButton = {
             FloatingActionButton(
                 onClick = onAddAlarm,

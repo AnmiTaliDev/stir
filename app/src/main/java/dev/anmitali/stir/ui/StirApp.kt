@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -17,15 +18,21 @@ import dev.anmitali.stir.ui.common.localStirApp
 import dev.anmitali.stir.ui.groups.GroupEditScreen
 import dev.anmitali.stir.ui.groups.GroupEditViewModel
 import dev.anmitali.stir.ui.groups.GroupListScreen
+import dev.anmitali.stir.ui.home.HomeBottomBar
+import dev.anmitali.stir.ui.home.HomeTab
 import dev.anmitali.stir.ui.onboarding.OnboardingScreen
 import dev.anmitali.stir.ui.settings.SettingsScreen
 import dev.anmitali.stir.ui.theme.StirTheme
+import dev.anmitali.stir.ui.worldclock.CityPickerScreen
+import dev.anmitali.stir.ui.worldclock.WorldClockScreen
 import kotlinx.coroutines.launch
 
 private object Routes {
     const val ONBOARDING = "onboarding"
     const val ALARM_LIST = "alarm_list"
     const val ALARM_EDIT = "alarm_edit/{alarmId}"
+    const val WORLD_CLOCK = "world_clock"
+    const val CITY_PICKER = "city_picker"
     const val GROUPS = "groups"
     const val GROUP_EDIT = "group_edit/{groupId}"
     const val SETTINGS = "settings"
@@ -68,7 +75,22 @@ fun StirApp() {
                     onEditAlarm = { id -> navController.navigate(Routes.alarmEdit(id)) },
                     onOpenGroups = { navController.navigate(Routes.GROUPS) },
                     onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                    bottomBar = {
+                        HomeBottomBar(selected = HomeTab.ALARMS, onSelect = { navController.navigateToTab(it) })
+                    },
                 )
+            }
+            composable(Routes.WORLD_CLOCK) {
+                WorldClockScreen(
+                    onAddCity = { navController.navigate(Routes.CITY_PICKER) },
+                    onOpenSettings = { navController.navigate(Routes.SETTINGS) },
+                    bottomBar = {
+                        HomeBottomBar(selected = HomeTab.WORLD_CLOCK, onSelect = { navController.navigateToTab(it) })
+                    },
+                )
+            }
+            composable(Routes.CITY_PICKER) {
+                CityPickerScreen(onDone = { navController.popBackStack() })
             }
             composable(
                 Routes.ALARM_EDIT,
@@ -101,5 +123,17 @@ fun StirApp() {
                 AboutScreen(onBack = { navController.popBackStack() })
             }
         }
+    }
+}
+
+private fun NavHostController.navigateToTab(tab: HomeTab) {
+    val route = when (tab) {
+        HomeTab.ALARMS -> Routes.ALARM_LIST
+        HomeTab.WORLD_CLOCK -> Routes.WORLD_CLOCK
+    }
+    navigate(route) {
+        popUpTo(Routes.ALARM_LIST) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
     }
 }
