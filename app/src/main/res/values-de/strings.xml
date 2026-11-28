@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_channel_alarm_name">Wecker</string>
+    <string name="notification_channel_alarm_description">Vollbildhinweise, wenn ein Wecker klingelt</string>
+    <string name="notification_alarm_title_default">Wecker</string>
+    <string name="notification_timer_title">Timer</string>
+    <string name="notification_action_stop">Stoppen</string>
+    <string name="notification_action_snooze">Schlummern</string>
+    <string name="alarm_ring_stop">Stoppen</string>
+    <string name="alarm_ring_snooze">%1$d Min. schlummern</string>
+    <string name="alarm_ring_quiet_phase_hint">Leise Phase, Stoppen nicht möglich, der Wecker wird bald wieder laut</string>
+
+    <string name="tab_alarms">Wecker</string>
+    <string name="tab_world_clock">Weltuhr</string>
+    <string name="tab_timer">Timer</string>
+    <string name="tab_stopwatch">Stoppuhr</string>
+
+    <string name="action_back">Zurück</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_allow">Erlauben</string>
+    <string name="action_configure">Anpassen</string>
+    <string name="action_open">Öffnen</string>
+    <string name="action_change">Ändern</string>
+    <string name="action_start">Start</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Fortsetzen</string>
+    <string name="action_reset">Zurücksetzen</string>
+    <string name="action_lap">Runde</string>
+    <string name="title_settings">Einstellungen</string>
+
+    <string name="alarm_list_title">Wecker</string>
+    <string name="alarm_list_groups">Gruppen</string>
+    <string name="alarm_list_add">Wecker hinzufügen</string>
+    <string name="alarm_list_empty">Noch keine Wecker</string>
+    <string name="alarm_list_empty_hint">Tippe auf +, um einen zu stellen</string>
+    <string name="alarm_persistent">Hartnäckig</string>
+    <string name="repeat_one_time">Einmalig</string>
+    <string name="repeat_every_day">Täglich</string>
+    <string name="repeat_weekdays">Werktags</string>
+    <string name="repeat_weekends">Wochenende</string>
+
+    <string name="alarm_edit_title_new">Neuer Wecker</string>
+    <string name="alarm_edit_title_edit">Wecker bearbeiten</string>
+    <string name="alarm_edit_delete">Wecker löschen</string>
+    <string name="alarm_edit_label">Bezeichnung</string>
+    <string name="alarm_edit_sound">Ton</string>
+    <string name="alarm_edit_vibrate">Vibration</string>
+    <string name="alarm_edit_volume">Lautstärke</string>
+    <string name="alarm_edit_persistent_subtitle">Eine nicht abschaltbare leise Phase, danach klingelt er bis zum Stoppen</string>
+    <string name="alarm_edit_repeat">Wiederholen</string>
+    <string name="alarm_edit_snooze">Schlummerfunktion</string>
+    <string name="alarm_edit_snooze_duration">Dauer (Min.)</string>
+    <string name="alarm_edit_snooze_max">Max. Wiederholungen</string>
+    <string name="alarm_edit_unlimited">Unbegrenzt</string>
+    <string name="alarm_edit_group">Gruppe</string>
+    <string name="alarm_edit_group_none">Keine</string>
+    <string name="time_am">AM</string>
+    <string name="time_pm">PM</string>
+
+    <string name="persistent_description">Wenn der Wecker gestoppt wird (oder unbeantwortet bleibt), beginnt eine leise Phase, die sich nicht abschalten lässt. Danach klingelt der Wecker wieder laut, bis du ihn stoppst.</string>
+    <string name="persistent_quiet_duration">Dauer der leisen Phase</string>
+    <string name="persistent_quiet_volume">Leise Lautstärke</string>
+    <string name="persistent_ramp_duration">Wieder lauter werden über</string>
+    <string name="value_seconds">%1$d s</string>
+
+    <string name="group_list_add">Gruppe hinzufügen</string>
+    <string name="group_list_empty">Noch keine Gruppen</string>
+    <string name="group_list_empty_hint">Wird ein Wecker der Gruppe ausgeschaltet, entfallen die übrigen an diesem Tag</string>
+    <string name="group_edit_title_new">Neue Gruppe</string>
+    <string name="group_edit_title_edit">Gruppe bearbeiten</string>
+    <string name="group_edit_delete">Gruppe löschen</string>
+    <string name="group_edit_name">Gruppenname</string>
+    <string name="group_edit_name_hint">Wird ein Wecker dieser Gruppe ausgeschaltet, entfallen auch ihre übrigen Wecker für heute.</string>
+    <string name="group_edit_members">Wecker in dieser Gruppe</string>
+    <string name="group_edit_no_alarms">Noch keine Wecker. Lege zuerst einen in der Weckerliste an.</string>
+
+    <string name="settings_appearance">Darstellung</string>
+    <string name="settings_theme">Design</string>
+    <string name="settings_theme_light">Hell</string>
+    <string name="settings_theme_dark">Dunkel</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_dynamic_color">Dynamische Farben</string>
+    <string name="settings_dynamic_color_subtitle">An die Farben des Hintergrundbilds anpassen</string>
+    <string name="settings_dnd">Nicht stören</string>
+    <string name="settings_dnd_ring">Trotz „Nicht stören“ klingeln</string>
+    <string name="settings_dnd_ring_subtitle">Empfohlen: Wecker nutzen die eigene Weckerlautstärke und sind immer hörbar</string>
+    <string name="settings_dnd_respect">„Nicht stören“ beachten</string>
+    <string name="settings_dnd_respect_subtitle">Nur Vibration, solange „Nicht stören“ aktiv ist</string>
+    <string name="settings_defaults">Vorgaben für neue Wecker</string>
+    <string name="settings_default_sound">Standardton</string>
+    <string name="settings_default_vibrate">Standardvibration</string>
+    <string name="settings_default_volume">Standardlautstärke</string>
+    <string name="settings_default_persistent">Standardmäßig hartnäckig</string>
+    <string name="settings_default_persistent_subtitle">Gilt für neu erstellte Wecker</string>
+    <string name="settings_ring_timeout">Klingeldauer</string>
+    <string name="settings_ring_timeout_value">%1$d Min. %2$d s</string>
+    <string name="settings_ring_timeout_hint">Wie lange die laute Phase ohne Reaktion klingelt</string>
+    <string name="settings_about_subtitle">Version und Open-Source-Lizenzen</string>
+    <string name="sound_default">Standard</string>
+    <string name="sound_silent">Lautlos</string>
+    <string name="sound_custom">Eigener Ton</string>
+
+    <string name="about_title">Über Stir</string>
+    <string name="about_description">Offline-Uhr mit Weckern, Weltuhr, Timer und Stoppuhr.</string>
+    <string name="about_author">Autor</string>
+    <string name="about_license">Lizenz</string>
+    <string name="about_libraries">Open-Source-Bibliotheken</string>
+    <string name="about_license_notice">Lizenz: %1$s. Diese Bibliothek darf zu den Lizenzbedingungen genutzt, geändert und weitergegeben werden, auch in Closed-Source-Projekten, sofern Urheber- und Lizenzhinweise erhalten bleiben.</string>
+    <string name="about_project_page">Projektseite</string>
+    <string name="about_license_text">Lizenztext</string>
+
+    <string name="onboarding_title">Stir einrichten</string>
+    <string name="onboarding_description">Erteile die folgenden Berechtigungen, damit Wecker pünktlich klingeln und angezeigt werden.</string>
+    <string name="onboarding_exact_alarms">Exakte Wecker</string>
+    <string name="onboarding_exact_alarms_subtitle">Stir kann so auch im Doze-Modus minutengenau klingeln</string>
+    <string name="onboarding_notifications">Benachrichtigungen</string>
+    <string name="onboarding_notifications_subtitle">Nötig, um den Wecker mit den Aktionen Stoppen und Schlummern anzuzeigen</string>
+    <string name="onboarding_granted">Erteilt</string>
+    <string name="onboarding_get_started">Loslegen</string>
+    <string name="onboarding_skip">Vorerst überspringen</string>
+    <string name="permission_banner_exact_alarms">Stir benötigt die Berechtigung für exakte Wecker, damit sie pünktlich klingeln.</string>
+    <string name="permission_banner_notifications">Stir benötigt die Benachrichtigungsberechtigung, um klingelnde Wecker anzuzeigen.</string>
+
+    <string name="world_clock_title">Weltuhr</string>
+    <string name="world_clock_add_city">Stadt hinzufügen</string>
+    <string name="world_clock_empty">Keine Städte hinzugefügt</string>
+    <string name="world_clock_remove_city">%1$s entfernen</string>
+    <string name="world_clock_search">Suchen</string>
+    <string name="world_clock_day_and_offset">%1$s, %2$s</string>
+    <string name="world_clock_today">Heute</string>
+    <string name="world_clock_tomorrow">Morgen</string>
+    <string name="world_clock_yesterday">Gestern</string>
+    <string name="world_clock_same_time">gleiche Zeit</string>
+    <string name="world_clock_ahead">%1$s voraus</string>
+    <string name="world_clock_behind">%1$s zurück</string>
+    <string name="duration_hours">%1$d Std.</string>
+    <string name="duration_minutes">%1$d Min.</string>
+
+    <string name="timer_unit_hours">Std.</string>
+    <string name="timer_unit_minutes">Min.</string>
+    <string name="timer_unit_seconds">s</string>
+    <string name="stopwatch_lap_number">Runde %1$d</string>
+
+    <plurals name="world_clock_days_later">
+        <item quantity="one">%1$d Tag später</item>
+        <item quantity="other">%1$d Tage später</item>
+    </plurals>
+    <plurals name="world_clock_days_earlier">
+        <item quantity="one">%1$d Tag früher</item>
+        <item quantity="other">%1$d Tage früher</item>
+    </plurals>
+</resources>
