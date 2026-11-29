@@ -16,7 +16,7 @@ fun formatDayAndOffset(context: Context, local: ZonedDateTime, remote: ZonedDate
     )
 }
 
-private fun formatDayDifference(context: Context, days: Int): String = when {
+fun formatDayDifference(context: Context, days: Int): String = when {
     days == -1 -> context.getString(R.string.world_clock_yesterday)
     days == 0 -> context.getString(R.string.world_clock_today)
     days == 1 -> context.getString(R.string.world_clock_tomorrow)

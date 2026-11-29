@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Card
@@ -46,6 +47,7 @@ import java.time.ZonedDateTime
 @Composable
 fun WorldClockScreen(
     onAddCity: () -> Unit,
+    onOpenPlanner: () -> Unit,
     onOpenSettings: () -> Unit,
     bottomBar: @Composable () -> Unit,
 ) {
@@ -60,6 +62,9 @@ fun WorldClockScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.world_clock_title), style = MaterialTheme.typography.titleLarge) },
                 actions = {
+                    IconButton(onClick = onOpenPlanner) {
+                        Icon(Icons.Filled.CalendarMonth, contentDescription = stringResource(R.string.planner_title))
+                    }
                     IconButton(onClick = onOpenSettings) {
                         Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.title_settings))
                     }
