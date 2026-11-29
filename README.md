@@ -60,8 +60,12 @@ Without those secrets the workflow still runs and publishes an unsigned build.
 ## Known tradeoffs
 
 - World clock search covers only cities that appear in system time zone IDs.
-- The timer rings with the default sound, volume, and vibration from the new alarm settings. It has
-  no countdown notification while running.
+- Timers ring with the default sound, volume, and vibration from the new alarm settings.
+- The ring timeout still ends an alarm that has a task to stop, if nobody completes the task.
+  Snoozing does not require the task.
+- The sunrise screen is opened by a full screen notification. When the phone is in use, Android shows
+  a heads-up notification instead.
+- The home screen widget shows the first three world clock cities.
 - A timer that ends while an alarm is ringing waits in the same queue until the alarm session ends.
 - Only one alarm rings at a time; if a second alarm (typically a group sibling) fires while one
   is already ringing, it queues behind the current session instead of ringing concurrently.
