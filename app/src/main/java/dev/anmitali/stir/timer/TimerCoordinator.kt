@@ -2,10 +2,11 @@ package dev.anmitali.stir.timer
 
 import android.content.Context
 import dev.anmitali.stir.alarm.ExactAlarmPermission
+import dev.anmitali.stir.clocknotification.TimerNotifications
 import dev.anmitali.stir.data.readClock
 import dev.anmitali.stir.data.repository.TimerRepository
+import dev.anmitali.stir.domain.model.ActiveTimer
 import dev.anmitali.stir.domain.model.ClockReading
-import dev.anmitali.stir.domain.model.TimerState
 
 class TimerCoordinator(
     private val context: Context,
@@ -13,46 +14,56 @@ class TimerCoordinator(
     private val repository: TimerRepository,
 ) {
 
-    suspend fun start(durationMillis: Long) {
+    suspend fun start(name: String, durationMillis: Long) {
         if (!ExactAlarmPermission.isGranted(context)) return
         val now = readClock(context)
-        saveAndSchedule(repository.get().start(durationMillis, now), now)
+        val timer = repository.add(
+            ActiveTimer(id = 0, name = name, durationMillis = durationMillis, leftMillis = durationMillis, startedAt = now),
+        )
+        schedule(timer, now)
+        TimerNotifications.show(context, timer, now)
     }
 
-    suspend fun resume() {
+    suspend fun resume(timerId: Long) {
         if (!ExactAlarmPermission.isGranted(context)) return
         val now = readClock(context)
-        saveAndSchedule(repository.get().resume(now), now)
+        val timer = repository.get(timerId)?.resume(now) ?: return
+        repository.update(timer)
+        schedule(timer, now)
+        TimerNotifications.show(context, timer, now)
     }
 
-    suspend fun pause() {
-        scheduler.cancel()
-        repository.save(repository.get().pause(readClock(context)))
+    suspend fun pause(timerId: Long) {
+        val now = readClock(context)
+        val timer = repository.get(timerId)?.pause(now) ?: return
+        scheduler.cancel(timerId)
+        repository.update(timer)
+        TimerNotifications.show(context, timer, now)
     }
 
-    suspend fun reset() {
-        scheduler.cancel()
-        repository.save(repository.get().reset())
+    suspend fun remove(timerId: Long) {
+        scheduler.cancel(timerId)
+        repository.remove(timerId)
+        TimerNotifications.cancel(context, timerId)
     }
 
-    suspend fun finish(): Boolean {
-        val state = repository.get()
-        if (!state.isRunning) return false
-        repository.save(state.reset())
-        return true
+    suspend fun finish(timerId: Long): ActiveTimer? {
+        val timer = repository.get(timerId)?.takeIf { it.isRunning } ?: return null
+        repository.remove(timerId)
+        TimerNotifications.cancel(context, timerId)
+        return timer
     }
 
     suspend fun restore() {
-        if (!ExactAlarmPermission.isGranted(context)) return
-        val state = repository.get()
-        if (!state.isRunning) return
         val now = readClock(context)
-        scheduler.scheduleExact(now.elapsedMillis + state.remainingMillis(now))
+        val canSchedule = ExactAlarmPermission.isGranted(context)
+        for (timer in repository.getAll()) {
+            if (timer.isRunning && canSchedule) schedule(timer, now)
+            TimerNotifications.show(context, timer, now)
+        }
     }
 
-    private suspend fun saveAndSchedule(state: TimerState, now: ClockReading) {
-        if (!state.isRunning) return
-        repository.save(state)
-        scheduler.scheduleExact(now.elapsedMillis + state.remainingMillis(now))
+    private fun schedule(timer: ActiveTimer, now: ClockReading) {
+        scheduler.scheduleExact(timer.id, now.elapsedMillis + timer.remainingMillis(now))
     }
 }

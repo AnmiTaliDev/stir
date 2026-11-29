@@ -5,26 +5,28 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 
+const val EXTRA_TIMER_ID = "dev.anmitali.stir.extra.TIMER_ID"
+
 class TimerScheduler(private val context: Context) {
 
     private val alarmManager = context.getSystemService(AlarmManager::class.java)
 
-    fun scheduleExact(triggerAtElapsedMillis: Long) {
+    fun scheduleExact(timerId: Long, triggerAtElapsedMillis: Long) {
         alarmManager.setExactAndAllowWhileIdle(
             AlarmManager.ELAPSED_REALTIME_WAKEUP,
             triggerAtElapsedMillis,
-            triggerIntent(),
+            triggerIntent(timerId),
         )
     }
 
-    fun cancel() {
-        alarmManager.cancel(triggerIntent())
+    fun cancel(timerId: Long) {
+        alarmManager.cancel(triggerIntent(timerId))
     }
 
-    private fun triggerIntent(): PendingIntent = PendingIntent.getBroadcast(
+    private fun triggerIntent(timerId: Long): PendingIntent = PendingIntent.getBroadcast(
         context,
-        0,
-        Intent(context, TimerTriggerReceiver::class.java),
+        timerId.toInt(),
+        Intent(context, TimerTriggerReceiver::class.java).putExtra(EXTRA_TIMER_ID, timerId),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 }
