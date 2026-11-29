@@ -16,6 +16,7 @@ class AlarmTriggerReceiver : BroadcastReceiver() {
         if (alarmId < 0) return
 
         val app = context.applicationContext as StirApplication
+        SunriseNotification.cancel(context)
         val pendingResult = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
