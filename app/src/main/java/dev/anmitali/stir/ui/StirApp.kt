@@ -1,9 +1,13 @@
 package dev.anmitali.stir.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -26,6 +30,7 @@ import dev.anmitali.stir.ui.stopwatch.StopwatchScreen
 import dev.anmitali.stir.ui.theme.StirTheme
 import dev.anmitali.stir.ui.timer.TimerScreen
 import dev.anmitali.stir.ui.worldclock.CityPickerScreen
+import dev.anmitali.stir.ui.worldclock.MeetingPlannerScreen
 import dev.anmitali.stir.ui.worldclock.WorldClockScreen
 import kotlinx.coroutines.launch
 
@@ -35,6 +40,7 @@ private object Routes {
     const val ALARM_EDIT = "alarm_edit/{alarmId}"
     const val WORLD_CLOCK = "world_clock"
     const val CITY_PICKER = "city_picker"
+    const val MEETING_PLANNER = "meeting_planner"
     const val TIMER = "timer"
     const val STOPWATCH = "stopwatch"
     const val GROUPS = "groups"
@@ -47,7 +53,7 @@ private object Routes {
 }
 
 @Composable
-fun StirApp() {
+fun StirApp(requestedTab: HomeTab?) {
     val app = localStirApp()
     val settings by app.settingsRepository.settings.collectAsState(initial = null)
     val current = settings ?: return
@@ -58,6 +64,7 @@ fun StirApp() {
     ) {
         val navController = rememberNavController()
         val scope = rememberCoroutineScope()
+        var requestedTabOpened by rememberSaveable { mutableStateOf(false) }
 
         NavHost(
             navController = navController,
@@ -87,6 +94,7 @@ fun StirApp() {
             composable(Routes.WORLD_CLOCK) {
                 WorldClockScreen(
                     onAddCity = { navController.navigate(Routes.CITY_PICKER) },
+                    onOpenPlanner = { navController.navigate(Routes.MEETING_PLANNER) },
                     onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                     bottomBar = {
                         HomeBottomBar(selected = HomeTab.WORLD_CLOCK, onSelect = { navController.navigateToTab(it) })
@@ -108,6 +116,9 @@ fun StirApp() {
                         HomeBottomBar(selected = HomeTab.STOPWATCH, onSelect = { navController.navigateToTab(it) })
                     },
                 )
+            }
+            composable(Routes.MEETING_PLANNER) {
+                MeetingPlannerScreen(onBack = { navController.popBackStack() })
             }
             composable(Routes.CITY_PICKER) {
                 CityPickerScreen(onDone = { navController.popBackStack() })
@@ -141,6 +152,13 @@ fun StirApp() {
             }
             composable(Routes.ABOUT) {
                 AboutScreen(onBack = { navController.popBackStack() })
+            }
+        }
+
+        LaunchedEffect(Unit) {
+            if (requestedTab != null && !requestedTabOpened && current.onboardingCompleted) {
+                requestedTabOpened = true
+                navController.navigateToTab(requestedTab)
             }
         }
     }
