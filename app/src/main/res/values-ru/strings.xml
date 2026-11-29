@@ -141,6 +141,40 @@
     <string name="timer_unit_seconds">с</string>
     <string name="stopwatch_lap_number">Круг %1$d</string>
 
+    <string name="option_off">Выкл.</string>
+    <string name="alarm_edit_fade_in">Плавное нарастание</string>
+    <string name="alarm_edit_challenge">Задание для выключения</string>
+    <string name="challenge_math">Пример</string>
+    <string name="challenge_shake">Встряхивание</string>
+    <string name="challenge_math_answer">Ответ</string>
+    <string name="challenge_shake_prompt">Встряхните телефон</string>
+    <string name="notification_challenge_hint">Откройте, чтобы выполнить задание и остановить</string>
+    <string name="alarm_edit_sunrise">Экран «Рассвет»</string>
+    <string name="alarm_edit_sunrise_hint">Экран постепенно светлеет перед сигналом</string>
+    <string name="sunrise_close">Закрыть</string>
+    <string name="next_alarm_in">Будильник прозвонит через %1$s</string>
+    <string name="duration_days">%1$d д</string>
+    <string name="alarm_skip_next">Пропустить ближайший</string>
+    <string name="alarm_undo_skip">Ближайший пропущен. Вернуть</string>
+
+    <string name="action_cancel">Отмена</string>
+    <string name="notification_channel_clock_name">Таймер и секундомер</string>
+    <string name="timer_name">Название</string>
+    <string name="timer_add">Новый таймер</string>
+    <string name="timer_preset_tea">Чай</string>
+    <string name="timer_preset_eggs">Яйца</string>
+    <string name="timer_preset_pasta">Паста</string>
+    <string name="timer_preset_break">Перерыв</string>
+    <string name="timer_preset_focus">Фокус</string>
+
+    <string name="planner_title">Планировщик встреч</string>
+    <string name="planner_local_time">Ваше время сегодня</string>
+    <string name="planner_working_hours">рабочее время</string>
+    <string name="planner_off_hours">нерабочее время</string>
+    <string name="widget_description">Часы, следующий будильник и мировое время</string>
+    <string name="widget_next_alarm">Будильник: %1$s</string>
+    <string name="widget_no_alarm">Нет активных будильников</string>
+
     <plurals name="world_clock_days_later">
         <item quantity="one">через %1$d день</item>
         <item quantity="few">через %1$d дня</item>

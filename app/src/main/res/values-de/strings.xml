@@ -141,6 +141,40 @@
     <string name="timer_unit_seconds">s</string>
     <string name="stopwatch_lap_number">Runde %1$d</string>
 
+    <string name="option_off">Aus</string>
+    <string name="alarm_edit_fade_in">Lautstärke langsam steigern</string>
+    <string name="alarm_edit_challenge">Aufgabe zum Stoppen</string>
+    <string name="challenge_math">Rechenaufgabe</string>
+    <string name="challenge_shake">Schütteln</string>
+    <string name="challenge_math_answer">Antwort</string>
+    <string name="challenge_shake_prompt">Telefon schütteln</string>
+    <string name="notification_challenge_hint">Öffnen, um die Aufgabe zu lösen und zu stoppen</string>
+    <string name="alarm_edit_sunrise">Sonnenaufgang</string>
+    <string name="alarm_edit_sunrise_hint">Der Bildschirm wird vor dem Wecken langsam heller</string>
+    <string name="sunrise_close">Schließen</string>
+    <string name="next_alarm_in">Nächster Wecker in %1$s</string>
+    <string name="duration_days">%1$d T.</string>
+    <string name="alarm_skip_next">Nächstes Mal überspringen</string>
+    <string name="alarm_undo_skip">Nächstes übersprungen. Rückgängig</string>
+
+    <string name="action_cancel">Abbrechen</string>
+    <string name="notification_channel_clock_name">Timer und Stoppuhr</string>
+    <string name="timer_name">Name</string>
+    <string name="timer_add">Neuer Timer</string>
+    <string name="timer_preset_tea">Tee</string>
+    <string name="timer_preset_eggs">Eier</string>
+    <string name="timer_preset_pasta">Pasta</string>
+    <string name="timer_preset_break">Pause</string>
+    <string name="timer_preset_focus">Fokus</string>
+
+    <string name="planner_title">Besprechungsplaner</string>
+    <string name="planner_local_time">Deine Uhrzeit heute</string>
+    <string name="planner_working_hours">Arbeitszeit</string>
+    <string name="planner_off_hours">außerhalb der Arbeitszeit</string>
+    <string name="widget_description">Uhr, nächster Wecker und Weltuhr</string>
+    <string name="widget_next_alarm">Wecker: %1$s</string>
+    <string name="widget_no_alarm">Keine aktiven Wecker</string>
+
     <plurals name="world_clock_days_later">
         <item quantity="one">%1$d Tag später</item>
         <item quantity="other">%1$d Tage später</item>

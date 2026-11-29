@@ -141,6 +141,40 @@
     <string name="timer_unit_seconds">с</string>
     <string name="stopwatch_lap_number">%1$d-айналым</string>
 
+    <string name="option_off">Өшірулі</string>
+    <string name="alarm_edit_fade_in">Дыбысты біртіндеп күшейту</string>
+    <string name="alarm_edit_challenge">Өшіру тапсырмасы</string>
+    <string name="challenge_math">Есеп</string>
+    <string name="challenge_shake">Сілку</string>
+    <string name="challenge_math_answer">Жауап</string>
+    <string name="challenge_shake_prompt">Телефонды сілкіңіз</string>
+    <string name="notification_challenge_hint">Тапсырманы орындап тоқтату үшін ашыңыз</string>
+    <string name="alarm_edit_sunrise">«Таң шапағы» экраны</string>
+    <string name="alarm_edit_sunrise_hint">Сигнал алдында экран біртіндеп жарықтанады</string>
+    <string name="sunrise_close">Жабу</string>
+    <string name="next_alarm_in">Келесі оятқышқа дейін: %1$s</string>
+    <string name="duration_days">%1$d күн</string>
+    <string name="alarm_skip_next">Келесісін өткізіп жіберу</string>
+    <string name="alarm_undo_skip">Келесісі өткізіледі. Болдырмау</string>
+
+    <string name="action_cancel">Бас тарту</string>
+    <string name="notification_channel_clock_name">Таймер және секундомер</string>
+    <string name="timer_name">Атауы</string>
+    <string name="timer_add">Жаңа таймер</string>
+    <string name="timer_preset_tea">Шай</string>
+    <string name="timer_preset_eggs">Жұмыртқа</string>
+    <string name="timer_preset_pasta">Паста</string>
+    <string name="timer_preset_break">Үзіліс</string>
+    <string name="timer_preset_focus">Зейін</string>
+
+    <string name="planner_title">Кездесу жоспарлағышы</string>
+    <string name="planner_local_time">Бүгінгі жергілікті уақытыңыз</string>
+    <string name="planner_working_hours">жұмыс уақыты</string>
+    <string name="planner_off_hours">жұмыстан тыс уақыт</string>
+    <string name="widget_description">Сағат, келесі оятқыш және әлемдік уақыт</string>
+    <string name="widget_next_alarm">Оятқыш: %1$s</string>
+    <string name="widget_no_alarm">Белсенді оятқыш жоқ</string>
+
     <plurals name="world_clock_days_later">
         <item quantity="one">%1$d күннен кейін</item>
         <item quantity="other">%1$d күннен кейін</item>

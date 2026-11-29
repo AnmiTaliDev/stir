@@ -143,6 +143,40 @@
     <string name="timer_unit_seconds">s</string>
     <string name="stopwatch_lap_number">Lap %1$d</string>
 
+    <string name="option_off">Off</string>
+    <string name="alarm_edit_fade_in">Gradual volume</string>
+    <string name="alarm_edit_challenge">Task to stop</string>
+    <string name="challenge_math">Math problem</string>
+    <string name="challenge_shake">Shake</string>
+    <string name="challenge_math_answer">Answer</string>
+    <string name="challenge_shake_prompt">Shake the phone</string>
+    <string name="notification_challenge_hint">Open to complete the task and stop</string>
+    <string name="alarm_edit_sunrise">Sunrise screen</string>
+    <string name="alarm_edit_sunrise_hint">The screen gradually brightens before the alarm</string>
+    <string name="sunrise_close">Close</string>
+    <string name="next_alarm_in">Next alarm in %1$s</string>
+    <string name="duration_days">%1$d d</string>
+    <string name="alarm_skip_next">Skip next</string>
+    <string name="alarm_undo_skip">Next one skipped. Undo</string>
+
+    <string name="action_cancel">Cancel</string>
+    <string name="notification_channel_clock_name">Timer and stopwatch</string>
+    <string name="timer_name">Name</string>
+    <string name="timer_add">New timer</string>
+    <string name="timer_preset_tea">Tea</string>
+    <string name="timer_preset_eggs">Eggs</string>
+    <string name="timer_preset_pasta">Pasta</string>
+    <string name="timer_preset_break">Break</string>
+    <string name="timer_preset_focus">Focus</string>
+
+    <string name="planner_title">Meeting planner</string>
+    <string name="planner_local_time">Your time today</string>
+    <string name="planner_working_hours">working hours</string>
+    <string name="planner_off_hours">outside working hours</string>
+    <string name="widget_description">Clock, next alarm, and world clock</string>
+    <string name="widget_next_alarm">Next alarm: %1$s</string>
+    <string name="widget_no_alarm">No active alarms</string>
+
     <plurals name="world_clock_days_later">
         <item quantity="one">%1$d day later</item>
         <item quantity="other">%1$d days later</item>
