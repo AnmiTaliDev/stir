@@ -17,10 +17,16 @@ data class Alarm(
     val snoozedUntilMillis: Long? = null,
     val currentSnoozeCount: Int = 0,
     val createdAt: Long = System.currentTimeMillis(),
+    val fadeInSeconds: Int = 0,
+    val dismissChallenge: DismissChallenge = DismissChallenge.NONE,
+    val sunriseMinutes: Int = 0,
+    val skippedUntilMillis: Long? = null,
 ) {
     val isRepeating: Boolean get() = !repeatDays.isEmpty
     val isSnoozed: Boolean get() = snoozedUntilMillis != null
 }
+
+enum class DismissChallenge { NONE, MATH, SHAKE }
 
 data class SnoozeConfig(
     val enabled: Boolean = true,

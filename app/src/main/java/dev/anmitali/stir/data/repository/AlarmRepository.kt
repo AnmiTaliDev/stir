@@ -35,5 +35,7 @@ class AlarmRepository(private val alarmDao: AlarmDao) {
     suspend fun setSnoozeState(id: Long, untilMillis: Long?, count: Int) =
         alarmDao.setSnoozeState(id, untilMillis, count)
 
+    suspend fun setSkippedUntil(id: Long, untilMillis: Long?) = alarmDao.setSkippedUntil(id, untilMillis)
+
     suspend fun clearSnoozedUntilMarker(id: Long) = alarmDao.clearSnoozedUntilMarker(id)
 }

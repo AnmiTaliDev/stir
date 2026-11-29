@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 
 @Database(
     entities = [AlarmEntity::class, AlarmGroupEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class StirDatabase : RoomDatabase() {
@@ -24,7 +24,7 @@ abstract class StirDatabase : RoomDatabase() {
                     context.applicationContext,
                     StirDatabase::class.java,
                     "stir.db",
-                ).build().also { instance = it }
+                ).addMigrations(MIGRATION_1_2).build().also { instance = it }
             }
     }
 }

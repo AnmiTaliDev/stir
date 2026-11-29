@@ -44,4 +44,8 @@ data class AlarmEntity(
     @ColumnInfo(defaultValue = "0") val currentSnoozeCount: Int,
 
     val createdAt: Long,
+    @ColumnInfo(defaultValue = "0") val fadeInSeconds: Int,
+    @ColumnInfo(defaultValue = "0") val dismissChallenge: Int,
+    @ColumnInfo(defaultValue = "0") val sunriseMinutes: Int,
+    @ColumnInfo(defaultValue = "NULL") val skippedUntilMillis: Long?,
 )

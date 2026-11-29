@@ -2,6 +2,7 @@ package dev.anmitali.stir.data.db
 
 import dev.anmitali.stir.domain.model.Alarm
 import dev.anmitali.stir.domain.model.AlarmGroup
+import dev.anmitali.stir.domain.model.DismissChallenge
 import dev.anmitali.stir.domain.model.PersistentConfig
 import dev.anmitali.stir.domain.model.RepeatDays
 import dev.anmitali.stir.domain.model.SnoozeConfig
@@ -32,6 +33,10 @@ fun AlarmEntity.toDomain(): Alarm = Alarm(
     snoozedUntilMillis = snoozedUntilMillis,
     currentSnoozeCount = currentSnoozeCount,
     createdAt = createdAt,
+    fadeInSeconds = fadeInSeconds,
+    dismissChallenge = DismissChallenge.entries[dismissChallenge],
+    sunriseMinutes = sunriseMinutes,
+    skippedUntilMillis = skippedUntilMillis,
 )
 
 fun Alarm.toEntity(): AlarmEntity = AlarmEntity(
@@ -56,6 +61,10 @@ fun Alarm.toEntity(): AlarmEntity = AlarmEntity(
     snoozedUntilMillis = snoozedUntilMillis,
     currentSnoozeCount = currentSnoozeCount,
     createdAt = createdAt,
+    fadeInSeconds = fadeInSeconds,
+    dismissChallenge = dismissChallenge.ordinal,
+    sunriseMinutes = sunriseMinutes,
+    skippedUntilMillis = skippedUntilMillis,
 )
 
 fun AlarmGroupEntity.toDomain(): AlarmGroup = AlarmGroup(id = id, name = name, createdAt = createdAt)

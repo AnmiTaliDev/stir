@@ -43,6 +43,9 @@ interface AlarmDao {
     @Query("UPDATE alarms SET snoozedUntilMillis = :untilMillis, currentSnoozeCount = :count WHERE id = :id")
     suspend fun setSnoozeState(id: Long, untilMillis: Long?, count: Int)
 
+    @Query("UPDATE alarms SET skippedUntilMillis = :untilMillis WHERE id = :id")
+    suspend fun setSkippedUntil(id: Long, untilMillis: Long?)
+
     @Query("UPDATE alarms SET snoozedUntilMillis = NULL WHERE id = :id")
     suspend fun clearSnoozedUntilMarker(id: Long)
 }
