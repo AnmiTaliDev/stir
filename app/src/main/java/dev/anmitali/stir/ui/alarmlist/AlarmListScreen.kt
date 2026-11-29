@@ -27,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -86,6 +87,7 @@ fun AlarmListScreen(
     ) { padding ->
         Column(modifier = Modifier.fillMaxSize().padding(padding)) {
             PermissionsBanner()
+            NextAlarmHeader(uiState.alarms)
             if (uiState.alarms.isEmpty()) {
                 EmptyAlarmList(PaddingValues())
             } else {
@@ -100,6 +102,8 @@ fun AlarmListScreen(
                             groupName = alarm.groupId?.let { uiState.groupsById[it]?.name },
                             onToggle = { enabled -> viewModel.setEnabled(alarm, enabled) },
                             onClick = { onEditAlarm(alarm.id) },
+                            onSkipNext = { viewModel.skipNext(alarm) },
+                            onUndoSkip = { viewModel.undoSkip(alarm) },
                         )
                     }
                 }
@@ -133,6 +137,8 @@ private fun AlarmListItem(
     groupName: String?,
     onToggle: (Boolean) -> Unit,
     onClick: () -> Unit,
+    onSkipNext: () -> Unit,
+    onUndoSkip: () -> Unit,
 ) {
     val context = LocalContext.current
     val persistentLabel = stringResource(R.string.alarm_persistent)
@@ -176,11 +182,23 @@ private fun AlarmListItem(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+                if (alarm.enabled && alarm.isRepeating && !alarm.isSnoozed) {
+                    SkipButton(alarm = alarm, onSkipNext = onSkipNext, onUndoSkip = onUndoSkip)
+                }
             }
             Switch(
                 checked = alarm.enabled,
                 onCheckedChange = onToggle,
             )
         }
+    }
+}
+
+@Composable
+private fun SkipButton(alarm: Alarm, onSkipNext: () -> Unit, onUndoSkip: () -> Unit) {
+    val skippedUntil = alarm.skippedUntilMillis
+    val isSkipped = skippedUntil != null && skippedUntil > System.currentTimeMillis()
+    TextButton(onClick = if (isSkipped) onUndoSkip else onSkipNext, contentPadding = PaddingValues(0.dp)) {
+        Text(stringResource(if (isSkipped) R.string.alarm_undo_skip else R.string.alarm_skip_next))
     }
 }

@@ -34,8 +34,17 @@ class AlarmListViewModel(
     fun setEnabled(alarm: Alarm, enabled: Boolean) {
         viewModelScope.launch {
             alarmRepository.setEnabled(alarm.id, enabled)
-            schedulingCoordinator.scheduleAlarm(alarm.copy(enabled = enabled))
+            alarmRepository.setSkippedUntil(alarm.id, null)
+            schedulingCoordinator.scheduleAlarm(alarm.copy(enabled = enabled, skippedUntilMillis = null))
         }
+    }
+
+    fun skipNext(alarm: Alarm) {
+        viewModelScope.launch { schedulingCoordinator.skipNext(alarm) }
+    }
+
+    fun undoSkip(alarm: Alarm) {
+        viewModelScope.launch { schedulingCoordinator.undoSkip(alarm) }
     }
 
     fun delete(alarm: Alarm) {
