@@ -41,7 +41,7 @@ fun StopwatchScreen(
     onOpenSettings: () -> Unit,
     bottomBar: @Composable () -> Unit,
 ) {
-    val viewModel = stirViewModel { app -> StopwatchViewModel(app.stopwatchRepository) }
+    val viewModel = stirViewModel { app -> StopwatchViewModel(app.stopwatchRepository, app.stopwatchController) }
     val state by viewModel.state.collectAsState()
     val now by rememberClockReading(state.isRunning, REFRESH_PERIOD_MILLIS)
     val elapsed = state.elapsedMillis(now)

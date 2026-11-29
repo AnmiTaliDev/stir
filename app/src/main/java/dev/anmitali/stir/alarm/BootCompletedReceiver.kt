@@ -17,6 +17,7 @@ class BootCompletedReceiver : BroadcastReceiver() {
             try {
                 app.schedulingCoordinator.rescheduleAllEnabled()
                 app.timerCoordinator.restore()
+                app.stopwatchController.restore()
             } finally {
                 pendingResult.finish()
             }
