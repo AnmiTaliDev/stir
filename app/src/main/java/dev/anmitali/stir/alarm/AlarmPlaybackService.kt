@@ -9,6 +9,7 @@ import dev.anmitali.stir.R
 import dev.anmitali.stir.StirApplication
 import dev.anmitali.stir.data.settings.DndBehavior
 import dev.anmitali.stir.domain.model.Alarm
+import dev.anmitali.stir.domain.model.DismissChallenge
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -28,6 +29,7 @@ class AlarmPlaybackService : LifecycleService() {
     private var currentAlarm: Alarm? = null
     private var phaseSignal: CompletableDeferred<PhaseOutcome>? = null
     private val pendingQueue = ArrayDeque<Long>()
+    private val timerNames = mutableMapOf<Long, String>()
 
     override fun onCreate() {
         super.onCreate()
@@ -48,7 +50,10 @@ class AlarmPlaybackService : LifecycleService() {
         }
 
         when (intent?.action) {
-            ACTION_RING -> if (alarmId >= 0) enqueueRing(alarmId)
+            ACTION_RING -> if (alarmId >= 0) {
+                intent.getStringExtra(EXTRA_TIMER_NAME)?.let { timerNames[alarmId] = it }
+                enqueueRing(alarmId)
+            }
             ACTION_STOP -> handleStop(alarmId)
             ACTION_SNOOZE -> handleSnooze(alarmId)
         }
@@ -69,8 +74,8 @@ class AlarmPlaybackService : LifecycleService() {
             AlarmNotifications.buildRingingNotification(this, null, alarmId)
         )
         ringJob = lifecycleScope.launch {
-            if (alarmId == TIMER_RING_ID) {
-                runTimerRing()
+            if (isTimerRingId(alarmId)) {
+                runTimerRing(alarmId)
                 return@launch
             }
             val alarm = app.alarmRepository.getById(alarmId)
@@ -93,8 +98,8 @@ class AlarmPlaybackService : LifecycleService() {
             soundUri = alarm.soundUri,
             targetVolume = alarm.volume,
             vibrationEnabled = alarm.vibrationEnabled,
-            rampFrom = null,
-            rampDurationSeconds = persistent.rampDurationSeconds,
+            rampFrom = if (alarm.fadeInSeconds > 0) 0f else null,
+            rampDurationSeconds = alarm.fadeInSeconds,
             muteAudio = muteAudio,
             scope = lifecycleScope,
         )
@@ -129,16 +134,18 @@ class AlarmPlaybackService : LifecycleService() {
         finishSession(alarm)
     }
 
-    private suspend fun runTimerRing() {
+    private suspend fun runTimerRing(ringId: Long) {
         val settings = app.settingsRepository.settings.first()
         showState(
             RingUiState(
-                alarmId = TIMER_RING_ID,
-                label = getString(R.string.notification_timer_title),
+                alarmId = ringId,
+                label = timerNames.remove(ringId)?.takeIf { it.isNotBlank() }
+                    ?: getString(R.string.notification_timer_title),
                 phase = RingPhase.LOUD,
                 canStop = true,
                 snoozeEnabled = false,
                 snoozeDurationMinutes = 0,
+                challenge = DismissChallenge.NONE,
             ),
         )
         playback.startLoud(
@@ -195,6 +202,7 @@ class AlarmPlaybackService : LifecycleService() {
             canStop = canStop,
             snoozeEnabled = snoozeAvailable,
             snoozeDurationMinutes = alarm.snooze.durationMinutes,
+            challenge = alarm.dismissChallenge,
         )
         showState(state)
     }
@@ -262,5 +270,6 @@ class AlarmPlaybackService : LifecycleService() {
 
     companion object {
         const val ACTION_RING = "dev.anmitali.stir.action.RING"
+        const val EXTRA_TIMER_NAME = "dev.anmitali.stir.extra.TIMER_NAME"
     }
 }

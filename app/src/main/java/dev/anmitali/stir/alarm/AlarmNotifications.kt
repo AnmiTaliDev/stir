@@ -8,6 +8,7 @@ import android.content.Intent
 import androidx.core.app.NotificationCompat
 import dev.anmitali.stir.R
 import dev.anmitali.stir.alarm.ui.AlarmRingActivity
+import dev.anmitali.stir.domain.model.DismissChallenge
 
 const val ACTION_STOP = "dev.anmitali.stir.action.STOP"
 const val ACTION_SNOOZE = "dev.anmitali.stir.action.SNOOZE"
@@ -42,15 +43,15 @@ object AlarmNotifications {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
 
-        val isTimer = alarmId == TIMER_RING_ID
         val defaultTitle = context.getString(
-            if (isTimer) R.string.notification_timer_title else R.string.notification_alarm_title_default,
+            if (isTimerRingId(alarmId)) R.string.notification_timer_title else R.string.notification_alarm_title_default,
         )
         val title = state?.label?.takeIf { it.isNotBlank() } ?: defaultTitle
-        val text = if (state?.phase == RingPhase.QUIET) {
-            context.getString(R.string.alarm_ring_quiet_phase_hint)
-        } else {
-            defaultTitle
+        val needsChallenge = state != null && state.challenge != DismissChallenge.NONE
+        val text = when {
+            state?.phase == RingPhase.QUIET -> context.getString(R.string.alarm_ring_quiet_phase_hint)
+            needsChallenge -> context.getString(R.string.notification_challenge_hint)
+            else -> defaultTitle
         }
 
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
@@ -65,17 +66,19 @@ object AlarmNotifications {
             .setFullScreenIntent(fullScreenIntent, true)
             .setContentIntent(fullScreenIntent)
 
-        if (state == null || state.canStop) {
-            val stopIntent = PendingIntent.getBroadcast(
-                context,
-                alarmId.toInt(),
-                Intent(context, AlarmActionReceiver::class.java).setAction(ACTION_STOP)
-                    .putExtra(EXTRA_ALARM_ID, alarmId),
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-            )
-            builder.addAction(0, context.getString(R.string.notification_action_stop), stopIntent)
+        if (state != null && state.canStop) {
+            if (!needsChallenge) {
+                val stopIntent = PendingIntent.getBroadcast(
+                    context,
+                    alarmId.toInt(),
+                    Intent(context, AlarmActionReceiver::class.java).setAction(ACTION_STOP)
+                        .putExtra(EXTRA_ALARM_ID, alarmId),
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                )
+                builder.addAction(0, context.getString(R.string.notification_action_stop), stopIntent)
+            }
 
-            if (!isTimer && (state == null || state.snoozeEnabled)) {
+            if (state.snoozeEnabled) {
                 val snoozeIntent = PendingIntent.getBroadcast(
                     context,
                     alarmId.toInt() + 1,

@@ -1,10 +1,15 @@
 package dev.anmitali.stir.alarm
 
+import dev.anmitali.stir.domain.model.DismissChallenge
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-const val TIMER_RING_ID = 0L
+private const val TIMER_RING_ID_BASE = 1_000_000_000L
+
+fun timerRingId(timerId: Long): Long = TIMER_RING_ID_BASE + timerId
+
+fun isTimerRingId(ringId: Long): Boolean = ringId >= TIMER_RING_ID_BASE
 
 enum class RingPhase { LOUD, QUIET }
 
@@ -15,6 +20,7 @@ data class RingUiState(
     val canStop: Boolean,
     val snoozeEnabled: Boolean,
     val snoozeDurationMinutes: Int,
+    val challenge: DismissChallenge,
 )
 
 object RingSessionState {
