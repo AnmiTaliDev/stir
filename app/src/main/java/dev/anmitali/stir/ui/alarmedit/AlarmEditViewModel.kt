@@ -8,6 +8,7 @@ import dev.anmitali.stir.data.repository.AlarmRepository
 import dev.anmitali.stir.data.settings.SettingsRepository
 import dev.anmitali.stir.domain.model.Alarm
 import dev.anmitali.stir.domain.model.AlarmGroup
+import dev.anmitali.stir.domain.model.DismissChallenge
 import dev.anmitali.stir.domain.model.PersistentConfig
 import dev.anmitali.stir.domain.model.RepeatDays
 import dev.anmitali.stir.domain.model.SnoozeConfig
@@ -83,6 +84,12 @@ class AlarmEditViewModel(
 
     fun setVolume(volume: Float) = updateDraft { it.copy(volume = volume) }
 
+    fun setFadeInSeconds(seconds: Int) = updateDraft { it.copy(fadeInSeconds = seconds) }
+
+    fun setDismissChallenge(challenge: DismissChallenge) = updateDraft { it.copy(dismissChallenge = challenge) }
+
+    fun setSunriseMinutes(minutes: Int) = updateDraft { it.copy(sunriseMinutes = minutes) }
+
     fun setGroup(groupId: Long?) = updateDraft { it.copy(groupId = groupId) }
 
     fun setSnooze(snooze: SnoozeConfig) = updateDraft { it.copy(snooze = snooze) }
@@ -90,7 +97,7 @@ class AlarmEditViewModel(
     fun setPersistent(persistent: PersistentConfig) = updateDraft { it.copy(persistent = persistent) }
 
     fun save() {
-        val alarm = draft.value ?: return
+        val alarm = draft.value?.copy(skippedUntilMillis = null) ?: return
         viewModelScope.launch {
             val id = alarmRepository.save(alarm)
             val saved = alarm.copy(id = id)

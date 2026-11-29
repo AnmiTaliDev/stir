@@ -161,6 +161,18 @@ fun AlarmEditScreen(
             }
 
             item {
+                FadeInRow(alarm.fadeInSeconds, onChange = viewModel::setFadeInSeconds)
+            }
+
+            item {
+                DismissChallengeRow(alarm.dismissChallenge, onChange = viewModel::setDismissChallenge)
+            }
+
+            item {
+                SunriseRow(alarm.sunriseMinutes, onChange = viewModel::setSunriseMinutes)
+            }
+
+            item {
                 SnoozeSection(alarm.snooze, onChange = viewModel::setSnooze)
             }
 
