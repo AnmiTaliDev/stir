@@ -37,7 +37,29 @@ class AlarmScheduler(private val context: Context) {
         )
     }
 
+    fun scheduleSunrise(alarmId: Long, startAtMillis: Long, alarmAtMillis: Long) {
+        alarmManager.setExactAndAllowWhileIdle(
+            AlarmManager.RTC_WAKEUP,
+            startAtMillis,
+            sunriseIntent(alarmId, alarmAtMillis),
+        )
+    }
+
+    fun cancelSunrise(alarmId: Long) {
+        alarmManager.cancel(sunriseIntent(alarmId, 0))
+    }
+
+    private fun sunriseIntent(alarmId: Long, alarmAtMillis: Long): PendingIntent = PendingIntent.getBroadcast(
+        context,
+        alarmId.toInt(),
+        Intent(context, SunriseReceiver::class.java)
+            .putExtra(EXTRA_ALARM_ID, alarmId)
+            .putExtra(EXTRA_ALARM_AT_MILLIS, alarmAtMillis),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+
     fun cancel(alarmId: Long) {
+        cancelSunrise(alarmId)
         val triggerIntent = PendingIntent.getBroadcast(
             context,
             alarmId.toInt(),

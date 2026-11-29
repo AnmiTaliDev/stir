@@ -17,9 +17,32 @@ class AlarmSchedulingCoordinator(
             cancelAlarm(alarm.id)
             return
         }
-        val next = AlarmScheduler.nextTriggerAfter(alarm, from)
-        scheduler.scheduleExact(alarm.id, next.toEpochMillis())
-        repository.setNextTrigger(alarm.id, next.toEpochMillis())
+        val skipped = alarm.skippedUntilMillis?.toZonedDateTime(from.zone)
+        val start = if (skipped != null && skipped.isAfter(from)) skipped else from
+        scheduleOccurrence(alarm, AlarmScheduler.nextTriggerAfter(alarm, start))
+    }
+
+    private suspend fun scheduleOccurrence(alarm: Alarm, at: ZonedDateTime) {
+        val atMillis = at.toEpochMillis()
+        scheduler.scheduleExact(alarm.id, atMillis)
+        if (alarm.sunriseMinutes > 0) {
+            val sunriseAt = at.minusMinutes(alarm.sunriseMinutes.toLong()).toEpochMillis()
+            scheduler.scheduleSunrise(alarm.id, maxOf(sunriseAt, System.currentTimeMillis() + 1000), atMillis)
+        } else {
+            scheduler.cancelSunrise(alarm.id)
+        }
+        repository.setNextTrigger(alarm.id, atMillis)
+    }
+
+    suspend fun skipNext(alarm: Alarm) {
+        val next = alarm.nextTriggerAtMillis ?: return
+        repository.setSkippedUntil(alarm.id, next)
+        scheduleAlarm(alarm.copy(skippedUntilMillis = next))
+    }
+
+    suspend fun undoSkip(alarm: Alarm) {
+        repository.setSkippedUntil(alarm.id, null)
+        scheduleAlarm(alarm.copy(skippedUntilMillis = null))
     }
 
     suspend fun cancelAlarm(alarmId: Long) {
@@ -67,9 +90,7 @@ class AlarmSchedulingCoordinator(
 
             scheduler.cancel(sibling.id)
             if (sibling.isRepeating) {
-                val next = AlarmScheduler.nextTriggerAfterDate(sibling, today, zone)
-                scheduler.scheduleExact(sibling.id, next.toEpochMillis())
-                repository.setNextTrigger(sibling.id, next.toEpochMillis())
+                scheduleOccurrence(sibling, AlarmScheduler.nextTriggerAfterDate(sibling, today, zone))
             } else {
                 repository.setEnabled(sibling.id, false)
                 repository.setNextTrigger(sibling.id, null)
